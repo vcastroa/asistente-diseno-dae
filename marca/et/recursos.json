@@ -1,0 +1,952 @@
+{
+ "fuente": "Manual Gráfico Experiencia Tomasina 2026 y piezas gráficas ET (pines, hitos, ruta, afiche y panel)",
+ "recursos": [
+  {
+   "id": "semana-cero-programa-ivu",
+   "nombre": "Semana cero · Programa IVU",
+   "grupo": "hitos",
+   "variantes": {
+    "con-fondo": {
+     "archivo": "hitos/semana-cero-programa-ivu-con-fondo.svg",
+     "ancho": 131.8,
+     "alto": 173.0
+    },
+    "con-fondo-sin-texto": {
+     "archivo": "hitos/semana-cero-programa-ivu-con-fondo-sin-texto.svg",
+     "ancho": 125.9,
+     "alto": 125.4
+    },
+    "sin-fondo": {
+     "archivo": "hitos/semana-cero-programa-ivu-sin-fondo.svg",
+     "ancho": 129.0,
+     "alto": 186.6
+    },
+    "sin-fondo-sin-texto": {
+     "archivo": "hitos/semana-cero-programa-ivu-sin-fondo-sin-texto.svg",
+     "ancho": 109.0,
+     "alto": 120.8
+    }
+   }
+  },
+  {
+   "id": "articulacion",
+   "nombre": "Articulación",
+   "grupo": "hitos",
+   "variantes": {
+    "con-fondo": {
+     "archivo": "hitos/articulacion-con-fondo.svg",
+     "ancho": 141.0,
+     "alto": 171.4
+    },
+    "con-fondo-sin-texto": {
+     "archivo": "hitos/articulacion-con-fondo-sin-texto.svg",
+     "ancho": 141.0,
+     "alto": 143.0
+    },
+    "sin-fondo": {
+     "archivo": "hitos/articulacion-sin-fondo.svg",
+     "ancho": 125.6,
+     "alto": 123.4
+    },
+    "sin-fondo-sin-texto": {
+     "archivo": "hitos/articulacion-sin-fondo-sin-texto.svg",
+     "ancho": 125.6,
+     "alto": 84.2
+    }
+   }
+  },
+  {
+   "id": "voluntariado",
+   "nombre": "Voluntariado",
+   "grupo": "hitos",
+   "variantes": {
+    "con-fondo": {
+     "archivo": "hitos/voluntariado-con-fondo.svg",
+     "ancho": 183.6,
+     "alto": 192.8
+    },
+    "con-fondo-sin-texto": {
+     "archivo": "hitos/voluntariado-con-fondo-sin-texto.svg",
+     "ancho": 183.6,
+     "alto": 164.1
+    },
+    "sin-fondo": {
+     "archivo": "hitos/voluntariado-sin-fondo.svg",
+     "ancho": 129.4,
+     "alto": 157.7
+    },
+    "sin-fondo-sin-texto": {
+     "archivo": "hitos/voluntariado-sin-fondo-sin-texto.svg",
+     "ancho": 96.2,
+     "alto": 134.9
+    }
+   }
+  },
+  {
+   "id": "proyectos-estudiantiles",
+   "nombre": "Proyectos estudiantiles",
+   "grupo": "hitos",
+   "variantes": {
+    "con-fondo": {
+     "archivo": "hitos/proyectos-estudiantiles-con-fondo.svg",
+     "ancho": 177.3,
+     "alto": 205.9
+    },
+    "con-fondo-sin-texto": {
+     "archivo": "hitos/proyectos-estudiantiles-con-fondo-sin-texto.svg",
+     "ancho": 177.3,
+     "alto": 159.1
+    },
+    "sin-fondo": {
+     "archivo": "hitos/proyectos-estudiantiles-sin-fondo.svg",
+     "ancho": 160.3,
+     "alto": 202.4
+    },
+    "sin-fondo-sin-texto": {
+     "archivo": "hitos/proyectos-estudiantiles-sin-fondo-sin-texto.svg",
+     "ancho": 160.3,
+     "alto": 146.0
+    }
+   }
+  },
+  {
+   "id": "bienestar",
+   "nombre": "Bienestar",
+   "grupo": "hitos",
+   "variantes": {
+    "con-fondo": {
+     "archivo": "hitos/bienestar-con-fondo.svg",
+     "ancho": 101.2,
+     "alto": 156.6
+    },
+    "con-fondo-sin-texto": {
+     "archivo": "hitos/bienestar-con-fondo-sin-texto.svg",
+     "ancho": 101.2,
+     "alto": 129.1
+    },
+    "sin-fondo": {
+     "archivo": "hitos/bienestar-sin-fondo.svg",
+     "ancho": 94.1,
+     "alto": 164.1
+    },
+    "sin-fondo-sin-texto": {
+     "archivo": "hitos/bienestar-sin-fondo-sin-texto.svg",
+     "ancho": 65.7,
+     "alto": 128.2
+    }
+   }
+  },
+  {
+   "id": "centro-de-aprendizaje",
+   "nombre": "Centro de aprendizaje",
+   "grupo": "hitos",
+   "variantes": {
+    "con-fondo": {
+     "archivo": "hitos/centro-de-aprendizaje-con-fondo.svg",
+     "ancho": 164.0,
+     "alto": 176.3
+    },
+    "con-fondo-sin-texto": {
+     "archivo": "hitos/centro-de-aprendizaje-con-fondo-sin-texto.svg",
+     "ancho": 164.0,
+     "alto": 126.9
+    },
+    "sin-fondo": {
+     "archivo": "hitos/centro-de-aprendizaje-sin-fondo.svg",
+     "ancho": 122.5,
+     "alto": 179.1
+    },
+    "sin-fondo-sin-texto": {
+     "archivo": "hitos/centro-de-aprendizaje-sin-fondo-sin-texto.svg",
+     "ancho": 115.2,
+     "alto": 115.9
+    }
+   }
+  },
+  {
+   "id": "programa-de-liderazgo",
+   "nombre": "Programa de liderazgo",
+   "grupo": "hitos",
+   "variantes": {
+    "con-fondo": {
+     "archivo": "hitos/programa-de-liderazgo-con-fondo.svg",
+     "ancho": 132.5,
+     "alto": 205.1
+    },
+    "con-fondo-sin-texto": {
+     "archivo": "hitos/programa-de-liderazgo-con-fondo-sin-texto.svg",
+     "ancho": 117.0,
+     "alto": 157.2
+    },
+    "sin-fondo": {
+     "archivo": "hitos/programa-de-liderazgo-sin-fondo.svg",
+     "ancho": 130.9,
+     "alto": 199.0
+    },
+    "sin-fondo-sin-texto": {
+     "archivo": "hitos/programa-de-liderazgo-sin-fondo-sin-texto.svg",
+     "ancho": 121.5,
+     "alto": 152.6
+    }
+   }
+  },
+  {
+   "id": "orientacion-profesional",
+   "nombre": "Orientación profesional",
+   "grupo": "hitos",
+   "variantes": {
+    "con-fondo": {
+     "archivo": "hitos/orientacion-profesional-con-fondo.svg",
+     "ancho": 168.9,
+     "alto": 226.8
+    },
+    "con-fondo-sin-texto": {
+     "archivo": "hitos/orientacion-profesional-con-fondo-sin-texto.svg",
+     "ancho": 168.9,
+     "alto": 182.1
+    },
+    "sin-fondo": {
+     "archivo": "hitos/orientacion-profesional-sin-fondo.svg",
+     "ancho": 161.9,
+     "alto": 223.7
+    },
+    "sin-fondo-sin-texto": {
+     "archivo": "hitos/orientacion-profesional-sin-fondo-sin-texto.svg",
+     "ancho": 161.9,
+     "alto": 173.8
+    }
+   }
+  },
+  {
+   "id": "estudiante-destacado-a",
+   "nombre": "Estudiante destacado/a",
+   "grupo": "hitos",
+   "variantes": {
+    "con-fondo": {
+     "archivo": "hitos/estudiante-destacado-a-con-fondo.svg",
+     "ancho": 133.7,
+     "alto": 205.1
+    },
+    "con-fondo-sin-texto": {
+     "archivo": "hitos/estudiante-destacado-a-con-fondo-sin-texto.svg",
+     "ancho": 133.7,
+     "alto": 155.9
+    },
+    "sin-fondo": {
+     "archivo": "hitos/estudiante-destacado-a-sin-fondo.svg",
+     "ancho": 121.0,
+     "alto": 200.7
+    },
+    "sin-fondo-sin-texto": {
+     "archivo": "hitos/estudiante-destacado-a-sin-fondo-sin-texto.svg",
+     "ancho": 93.7,
+     "alto": 139.9
+    }
+   }
+  },
+  {
+   "id": "representantes-tomasin-s",
+   "nombre": "Representantes tomasin@s",
+   "grupo": "hitos",
+   "variantes": {
+    "con-fondo": {
+     "archivo": "hitos/representantes-tomasin-s-con-fondo.svg",
+     "ancho": 214.1,
+     "alto": 187.4
+    },
+    "con-fondo-sin-texto": {
+     "archivo": "hitos/representantes-tomasin-s-con-fondo-sin-texto.svg",
+     "ancho": 214.1,
+     "alto": 134.1
+    },
+    "sin-fondo": {
+     "archivo": "hitos/representantes-tomasin-s-sin-fondo.svg",
+     "ancho": 158.3,
+     "alto": 195.3
+    },
+    "sin-fondo-sin-texto": {
+     "archivo": "hitos/representantes-tomasin-s-sin-fondo-sin-texto.svg",
+     "ancho": 149.4,
+     "alto": 133.8
+    }
+   }
+  },
+  {
+   "id": "vinculacion-con-el-medio",
+   "nombre": "Vinculación con el medio",
+   "grupo": "hitos",
+   "variantes": {
+    "con-fondo": {
+     "archivo": "hitos/vinculacion-con-el-medio-con-fondo.svg",
+     "ancho": 132.7,
+     "alto": 185.9
+    },
+    "con-fondo-sin-texto": {
+     "archivo": "hitos/vinculacion-con-el-medio-con-fondo-sin-texto.svg",
+     "ancho": 132.7,
+     "alto": 137.5
+    },
+    "sin-fondo": {
+     "archivo": "hitos/vinculacion-con-el-medio-sin-fondo.svg",
+     "ancho": 118.7,
+     "alto": 205.1
+    },
+    "sin-fondo-sin-texto": {
+     "archivo": "hitos/vinculacion-con-el-medio-sin-fondo-sin-texto.svg",
+     "ancho": 73.4,
+     "alto": 137.5
+    }
+   }
+  },
+  {
+   "id": "internacionalizacion",
+   "nombre": "Internacionalización",
+   "grupo": "hitos",
+   "variantes": {
+    "con-fondo": {
+     "archivo": "hitos/internacionalizacion-con-fondo.svg",
+     "ancho": 176.5,
+     "alto": 150.4
+    },
+    "con-fondo-sin-texto": {
+     "archivo": "hitos/internacionalizacion-con-fondo-sin-texto.svg",
+     "ancho": 150.5,
+     "alto": 126.3
+    },
+    "sin-fondo": {
+     "archivo": "hitos/internacionalizacion-sin-fondo.svg",
+     "ancho": 176.5,
+     "alto": 157.2
+    },
+    "sin-fondo-sin-texto": {
+     "archivo": "hitos/internacionalizacion-sin-fondo-sin-texto.svg",
+     "ancho": 115.8,
+     "alto": 121.4
+    }
+   }
+  },
+  {
+   "id": "pin-semana-cero-programa-ivu",
+   "nombre": "Semana cero · Programa IVU",
+   "grupo": "pines",
+   "variantes": {
+    "original": {
+     "archivo": "pines/semana-cero-programa-ivu.svg",
+     "ancho": 243.4,
+     "alto": 241.9
+    }
+   }
+  },
+  {
+   "id": "pin-articulacion",
+   "nombre": "Articulación",
+   "grupo": "pines",
+   "variantes": {
+    "original": {
+     "archivo": "pines/articulacion.svg",
+     "ancho": 96.7,
+     "alto": 236.5
+    }
+   }
+  },
+  {
+   "id": "pin-voluntariado",
+   "nombre": "Voluntariado",
+   "grupo": "pines",
+   "variantes": {
+    "original": {
+     "archivo": "pines/voluntariado.svg",
+     "ancho": 123.3,
+     "alto": 145.5
+    }
+   }
+  },
+  {
+   "id": "pin-proyectos-estudiantiles",
+   "nombre": "Proyectos estudiantiles",
+   "grupo": "pines",
+   "variantes": {
+    "original": {
+     "archivo": "pines/proyectos-estudiantiles.svg",
+     "ancho": 95.5,
+     "alto": 118.4
+    }
+   }
+  },
+  {
+   "id": "pin-bienestar",
+   "nombre": "Bienestar",
+   "grupo": "pines",
+   "variantes": {
+    "original": {
+     "archivo": "pines/bienestar.svg",
+     "ancho": 106.4,
+     "alto": 121.3
+    }
+   }
+  },
+  {
+   "id": "pin-centro-de-aprendizaje",
+   "nombre": "Centro de aprendizaje",
+   "grupo": "pines",
+   "variantes": {
+    "original": {
+     "archivo": "pines/centro-de-aprendizaje.svg",
+     "ancho": 165.7,
+     "alto": 220.5
+    }
+   }
+  },
+  {
+   "id": "pin-programa-de-liderazgo",
+   "nombre": "Programa de liderazgo",
+   "grupo": "pines",
+   "variantes": {
+    "original": {
+     "archivo": "pines/programa-de-liderazgo.svg",
+     "ancho": 146.6,
+     "alto": 161.9
+    }
+   }
+  },
+  {
+   "id": "pin-orientacion-profesional",
+   "nombre": "Orientación profesional",
+   "grupo": "pines",
+   "variantes": {
+    "original": {
+     "archivo": "pines/orientacion-profesional.svg",
+     "ancho": 174.3,
+     "alto": 228.3
+    }
+   }
+  },
+  {
+   "id": "pin-estudiante-destacado-a",
+   "nombre": "Estudiante destacado/a",
+   "grupo": "pines",
+   "variantes": {
+    "original": {
+     "archivo": "pines/estudiante-destacado-a.svg",
+     "ancho": 193.7,
+     "alto": 244.3
+    }
+   }
+  },
+  {
+   "id": "pin-representantes-tomasin-s",
+   "nombre": "Representantes tomasin@s",
+   "grupo": "pines",
+   "variantes": {
+    "original": {
+     "archivo": "pines/representantes-tomasin-s.svg",
+     "ancho": 74.5,
+     "alto": 232.5
+    }
+   }
+  },
+  {
+   "id": "pin-internacionalizacion",
+   "nombre": "Internacionalización",
+   "grupo": "pines",
+   "variantes": {
+    "original": {
+     "archivo": "pines/internacionalizacion.svg",
+     "ancho": 112.5,
+     "alto": 209.1
+    }
+   }
+  },
+  {
+   "id": "pin-vinculacion-con-el-medio",
+   "nombre": "Vinculación con el medio",
+   "grupo": "pines",
+   "variantes": {
+    "original": {
+     "archivo": "pines/vinculacion-con-el-medio.svg",
+     "ancho": 131.9,
+     "alto": 247.1
+    }
+   }
+  },
+  {
+   "id": "pin-colaboradores-1",
+   "nombre": "Colaboradores 1",
+   "grupo": "pines",
+   "variantes": {
+    "original": {
+     "archivo": "pines/colaboradores-1.svg",
+     "ancho": 177.1,
+     "alto": 249.4
+    }
+   }
+  },
+  {
+   "id": "pin-colaboradores-2",
+   "nombre": "Colaboradores 2",
+   "grupo": "pines",
+   "variantes": {
+    "original": {
+     "archivo": "pines/colaboradores-2.svg",
+     "ancho": 174.7,
+     "alto": 245.9
+    }
+   }
+  },
+  {
+   "id": "sol",
+   "nombre": "Sol",
+   "grupo": "elementos",
+   "categoria": "Cielo",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/sol.svg",
+     "ancho": 37.4,
+     "alto": 40.0
+    }
+   }
+  },
+  {
+   "id": "sol-2",
+   "nombre": "Sol (rayos largos)",
+   "grupo": "elementos",
+   "categoria": "Cielo",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/sol-2.svg",
+     "ancho": 33.8,
+     "alto": 36.0
+    }
+   }
+  },
+  {
+   "id": "nube-sonriente",
+   "nombre": "Nube sonriente",
+   "grupo": "elementos",
+   "categoria": "Cielo",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/nube-sonriente.svg",
+     "ancho": 54.3,
+     "alto": 36.9
+    }
+   }
+  },
+  {
+   "id": "nube",
+   "nombre": "Nube (contorno)",
+   "grupo": "elementos",
+   "categoria": "Cielo",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/nube.svg",
+     "ancho": 60.1,
+     "alto": 45.2
+    }
+   }
+  },
+  {
+   "id": "pajaro",
+   "nombre": "Pájaro",
+   "grupo": "elementos",
+   "categoria": "Cielo",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/pajaro.svg",
+     "ancho": 58.9,
+     "alto": 43.4
+    }
+   }
+  },
+  {
+   "id": "pajaro-2",
+   "nombre": "Pájaro en vuelo",
+   "grupo": "elementos",
+   "categoria": "Cielo",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/pajaro-2.svg",
+     "ancho": 60.3,
+     "alto": 26.8
+    }
+   }
+  },
+  {
+   "id": "avion-papel",
+   "nombre": "Avión de papel",
+   "grupo": "elementos",
+   "categoria": "Cielo",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/avion-papel.svg",
+     "ancho": 122.6,
+     "alto": 101.1
+    }
+   }
+  },
+  {
+   "id": "destello-mostaza",
+   "nombre": "Destello mostaza",
+   "grupo": "elementos",
+   "categoria": "Destellos",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/destello-mostaza.svg",
+     "ancho": 32.4,
+     "alto": 32.4
+    }
+   }
+  },
+  {
+   "id": "destello-amarillo",
+   "nombre": "Destello amarillo",
+   "grupo": "elementos",
+   "categoria": "Destellos",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/destello-amarillo.svg",
+     "ancho": 53.1,
+     "alto": 63.0
+    }
+   }
+  },
+  {
+   "id": "destello-amarillo-2",
+   "nombre": "Destello amarillo alto",
+   "grupo": "elementos",
+   "categoria": "Destellos",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/destello-amarillo-2.svg",
+     "ancho": 38.1,
+     "alto": 50.6
+    }
+   }
+  },
+  {
+   "id": "destello-contorno",
+   "nombre": "Destello (contorno)",
+   "grupo": "elementos",
+   "categoria": "Destellos",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/destello-contorno.svg",
+     "ancho": 24.3,
+     "alto": 27.0
+    }
+   }
+  },
+  {
+   "id": "destello-beige",
+   "nombre": "Destello beige",
+   "grupo": "elementos",
+   "categoria": "Destellos",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/destello-beige.svg",
+     "ancho": 14.6,
+     "alto": 14.7
+    }
+   }
+  },
+  {
+   "id": "trazo-triangulo",
+   "nombre": "Trazo triángulo",
+   "grupo": "elementos",
+   "categoria": "Trazos",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/trazo-triangulo.svg",
+     "ancho": 25.3,
+     "alto": 20.5
+    }
+   }
+  },
+  {
+   "id": "trazo-v",
+   "nombre": "Trazo V",
+   "grupo": "elementos",
+   "categoria": "Trazos",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/trazo-v.svg",
+     "ancho": 18.2,
+     "alto": 17.1
+    }
+   }
+  },
+  {
+   "id": "lineas-movimiento",
+   "nombre": "Líneas de movimiento",
+   "grupo": "elementos",
+   "categoria": "Trazos",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/lineas-movimiento.svg",
+     "ancho": 29.9,
+     "alto": 19.7
+    }
+   }
+  },
+  {
+   "id": "planta",
+   "nombre": "Planta en macetero",
+   "grupo": "elementos",
+   "categoria": "Plantas y flores",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/planta.svg",
+     "ancho": 34.3,
+     "alto": 77.9
+    }
+   }
+  },
+  {
+   "id": "flores",
+   "nombre": "Flores",
+   "grupo": "elementos",
+   "categoria": "Plantas y flores",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/flores.svg",
+     "ancho": 29.1,
+     "alto": 48.8
+    }
+   }
+  },
+  {
+   "id": "tulipan",
+   "nombre": "Tulipán",
+   "grupo": "elementos",
+   "categoria": "Plantas y flores",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/tulipan.svg",
+     "ancho": 19.5,
+     "alto": 31.1
+    }
+   }
+  },
+  {
+   "id": "flor-lila",
+   "nombre": "Flor lila",
+   "grupo": "elementos",
+   "categoria": "Plantas y flores",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/flor-lila.svg",
+     "ancho": 31.6,
+     "alto": 33.5
+    }
+   }
+  },
+  {
+   "id": "hojas",
+   "nombre": "Hojas",
+   "grupo": "elementos",
+   "categoria": "Plantas y flores",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/hojas.svg",
+     "ancho": 28.8,
+     "alto": 20.5
+    }
+   }
+  },
+  {
+   "id": "reloj",
+   "nombre": "Reloj",
+   "grupo": "elementos",
+   "categoria": "Objetos",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/reloj.svg",
+     "ancho": 27.5,
+     "alto": 28.5
+    }
+   }
+  },
+  {
+   "id": "lampara",
+   "nombre": "Lámpara",
+   "grupo": "elementos",
+   "categoria": "Objetos",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/lampara.svg",
+     "ancho": 26.1,
+     "alto": 40.2
+    }
+   }
+  },
+  {
+   "id": "estudiante-escalera",
+   "nombre": "Estudiante en la escalera",
+   "grupo": "personajes",
+   "categoria": "Personajes",
+   "variantes": {
+    "original": {
+     "archivo": "personajes/estudiante-escalera.svg",
+     "ancho": 74.5,
+     "alto": 119.3
+    }
+   }
+  },
+  {
+   "id": "estudiante-lapiz",
+   "nombre": "Estudiante con lápiz",
+   "grupo": "personajes",
+   "categoria": "Personajes",
+   "variantes": {
+    "original": {
+     "archivo": "personajes/estudiante-lapiz.svg",
+     "ancho": 80.3,
+     "alto": 108.3
+    }
+   }
+  },
+  {
+   "id": "estudiante-saludo",
+   "nombre": "Estudiante saludando",
+   "grupo": "personajes",
+   "categoria": "Personajes",
+   "variantes": {
+    "original": {
+     "archivo": "personajes/estudiante-saludo.svg",
+     "ancho": 45.4,
+     "alto": 73.1
+    }
+   }
+  },
+  {
+   "id": "estudiante-celebra",
+   "nombre": "Estudiante celebrando",
+   "grupo": "personajes",
+   "categoria": "Personajes",
+   "variantes": {
+    "original": {
+     "archivo": "personajes/estudiante-celebra.svg",
+     "ancho": 81.7,
+     "alto": 100.3
+    }
+   }
+  },
+  {
+   "id": "egresado",
+   "nombre": "Egresado/a con diploma",
+   "grupo": "personajes",
+   "categoria": "Personajes",
+   "variantes": {
+    "original": {
+     "archivo": "personajes/egresado.svg",
+     "ancho": 73.4,
+     "alto": 87.9
+    }
+   }
+  },
+  {
+   "id": "estudiante-caja",
+   "nombre": "Estudiante con caja",
+   "grupo": "personajes",
+   "categoria": "Personajes",
+   "variantes": {
+    "original": {
+     "archivo": "personajes/estudiante-caja.svg",
+     "ancho": 35.5,
+     "alto": 55.5
+    }
+   }
+  },
+  {
+   "id": "grupo-induccion",
+   "nombre": "Grupo de estudiantes",
+   "grupo": "personajes",
+   "categoria": "Personajes",
+   "variantes": {
+    "original": {
+     "archivo": "personajes/grupo-induccion.svg",
+     "ancho": 357.6,
+     "alto": 198.7
+    }
+   }
+  },
+  {
+   "id": "grupo-abrazo",
+   "nombre": "Grupo abrazado",
+   "grupo": "personajes",
+   "categoria": "Personajes",
+   "variantes": {
+    "original": {
+     "archivo": "personajes/grupo-abrazo.svg",
+     "ancho": 174.4,
+     "alto": 128.2
+    }
+   }
+  },
+  {
+   "id": "grupo-mesa",
+   "nombre": "Grupo en la mesa",
+   "grupo": "personajes",
+   "categoria": "Personajes",
+   "variantes": {
+    "original": {
+     "archivo": "personajes/grupo-mesa.svg",
+     "ancho": 200.7,
+     "alto": 215.0
+    }
+   }
+  },
+  {
+   "id": "flecha-verde",
+   "nombre": "Flecha verde",
+   "grupo": "elementos",
+   "categoria": "Flechas",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/flecha-verde.svg",
+     "ancho": 377.2,
+     "alto": 108.8
+    }
+   }
+  },
+  {
+   "id": "flecha-gris",
+   "nombre": "Flecha gris",
+   "grupo": "elementos",
+   "categoria": "Flechas",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/flecha-gris.svg",
+     "ancho": 529.7,
+     "alto": 121.6
+    }
+   }
+  },
+  {
+   "id": "flechas",
+   "nombre": "Conjunto de flechas",
+   "grupo": "elementos",
+   "categoria": "Flechas",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/flechas.svg",
+     "ancho": 592.7,
+     "alto": 866.6
+    }
+   }
+  },
+  {
+   "id": "ruta-flechas",
+   "nombre": "Ruta tomasina (flechas)",
+   "grupo": "elementos",
+   "categoria": "Flechas",
+   "variantes": {
+    "original": {
+     "archivo": "elementos/ruta-flechas.svg",
+     "ancho": 157.3,
+     "alto": 121.6
+    }
+   }
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 /* Estilos propios del Generador de paletas v2 */
 .pv-cab { display: flex; flex-direction: column; gap: 10px; }
-.pv-selectores { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: 10px; }
+.pv-selectores { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .pv-desc { color: var(--suave); font-size: .88rem; }
 .pv-desc .mono { font-size: .8rem; }
 
@@ -16,7 +16,18 @@
   display: grid; place-items: center;
 }
 .pv-candado[aria-pressed="true"] { background: #0a2a4a; color: #f7f4ef; border-color: #0a2a4a; }
-.pv-abierto { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid currentColor; }
+.pv-editar-caja { position: absolute; top: 44px; right: 8px; width: 30px; height: 30px; }
+.pv-editar {
+  width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
+  border: 1px solid rgb(0 0 0 / .12); background: rgb(255 255 255 / .85); color: #0a2a4a;
+  display: grid; place-items: center;
+}
+.pv-editar:hover, .pv-candado:hover { background: #ffffff; }
+.pv-selector { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+.pv-tipos { display: flex; align-items: stretch; gap: 10px; min-width: 0; }
+.pv-tipos > .seg:first-child { flex: 3; }
+.pv-tipos > .seg:last-child { flex: 1; max-width: 25%; }
+.pv-tipos-sep { width: 1px; background: var(--linea); }
 .pv-info { padding: 9px 10px 10px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .pv-info b { font-weight: 500; font-size: .88rem; }
 .pv-rgb { font-size: .72rem; color: var(--suave); }
@@ -27,6 +38,7 @@
 .pv-origen.generado { background: #dde3ef; color: #26345b; }
 .pv-origen.transicion { background: #eadcf0; color: #53285f; }
 .pv-origen.compartido { background: var(--superficie-2); color: var(--suave); }
+.pv-origen.editado { background: #f3dcdc; color: #7a2430; }
 .pv-cts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
 .pv-ct { display: inline-flex; align-items: center; gap: 3px; font-family: var(--mono); font-size: .68rem; color: var(--suave); }
 .pv-ct i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--linea); }

@@ -1,1371 +1,1429 @@
 {
- "nombre": "Santo Tomás",
- "fuente": "Brandbook Santo Tomás 2020 y Manual Gráfico Experiencia Tomasina 2026",
- "instituciones": [
-  {
-   "id": "st",
-   "nombre": "Santo Tomás",
-   "corporativos": [
+  "nombre": "Santo Tomás",
+  "fuente": "Brandbook Santo Tomás 2020 y Manual Gráfico Experiencia Tomasina 2026",
+  "instituciones": [
     {
-     "nombre": "Verde corporativo",
-     "pantone": "3308 C",
-     "cmyk": [
-      100,
-      0,
-      60,
-      72
-     ],
-     "rgb": [
-      40,
-      70,
-      58
-     ],
-     "hex": "#284639",
-     "nota": "HEX oficial del brandbook y del manual de Experiencia Tomasina. Su RGB (40, 70, 58) equivale a #28463A: la diferencia no se nota."
+      "id": "st",
+      "nombre": "Santo Tomás",
+      "corporativos": [
+        {
+          "nombre": "Verde corporativo",
+          "pantone": "3308 C",
+          "cmyk": [
+            100,
+            0,
+            60,
+            72
+          ],
+          "rgb": [
+            40,
+            70,
+            58
+          ],
+          "hex": "#284639",
+          "nota": "HEX oficial del brandbook y del manual de Experiencia Tomasina. Su RGB (40, 70, 58) equivale a #28463A: la diferencia no se nota."
+        }
+      ],
+      "complementarios": [
+        {
+          "nombre": "Verde complementario",
+          "pantone": "361 C",
+          "cmyk": [
+            80,
+            0,
+            100,
+            0
+          ],
+          "rgb": [
+            13,
+            177,
+            75
+          ],
+          "hex": "#0DB14B",
+          "fuente": "HEX según el Manual Experiencia Tomasina (2026), que coincide con el CMYK 80/0/100/0 del Pantone 361 C. El brandbook 2020 traía por error #B7BF10."
+        }
+      ],
+      "areasTitulo": null,
+      "areas": []
+    },
+    {
+      "id": "ust",
+      "nombre": "Universidad Santo Tomás",
+      "sigla": "UST",
+      "corporativos": [
+        {
+          "nombre": "Verde corporativo",
+          "pantone": "3308 C",
+          "cmyk": [
+            100,
+            0,
+            60,
+            72
+          ],
+          "rgb": [
+            40,
+            70,
+            58
+          ],
+          "hex": "#284639",
+          "nota": "HEX oficial del brandbook y del manual de Experiencia Tomasina. Su RGB (40, 70, 58) equivale a #28463A: la diferencia no se nota."
+        }
+      ],
+      "complementarios": [
+        {
+          "nombre": "Lima",
+          "pantone": "583 C",
+          "cmyk": [
+            26,
+            1,
+            100,
+            10
+          ],
+          "rgb": [
+            183,
+            191,
+            16
+          ],
+          "hex": "#B7BF10"
+        },
+        {
+          "nombre": "Oliva",
+          "pantone": "7491 C",
+          "cmyk": [
+            47,
+            11,
+            92,
+            39
+          ],
+          "rgb": [
+            121,
+            134,
+            60
+          ],
+          "hex": "#79863C"
+        },
+        {
+          "nombre": "Verde hoja",
+          "pantone": "364 C",
+          "cmyk": [
+            71,
+            4,
+            100,
+            45
+          ],
+          "rgb": [
+            74,
+            119,
+            41
+          ],
+          "hex": "#4A7729"
+        }
+      ],
+      "areasTitulo": "Colores por facultad",
+      "areas": [
+        {
+          "nombre": "Facultad de Ciencias",
+          "cmyk": [
+            76,
+            37,
+            40,
+            22
+          ],
+          "hex": "#4E6F76"
+        },
+        {
+          "nombre": "Facultad de Ingeniería",
+          "cmyk": [
+            60,
+            40,
+            47,
+            16
+          ],
+          "hex": "#6F7A73"
+        },
+        {
+          "nombre": "Facultad de Ciencias Sociales y Comunicaciones",
+          "cmyk": [
+            38,
+            54,
+            0,
+            0
+          ],
+          "hex": "#9F83B3"
+        },
+        {
+          "nombre": "Facultad de Recursos Naturales y Medicina Veterinaria",
+          "cmyk": [
+            55,
+            0,
+            81,
+            0
+          ],
+          "hex": "#97BB5B"
+        },
+        {
+          "nombre": "Facultad de Derecho",
+          "cmyk": [
+            31,
+            95,
+            55,
+            19
+          ],
+          "hex": "#852746"
+        },
+        {
+          "nombre": "Facultad de Salud",
+          "cmyk": [
+            48,
+            0,
+            29,
+            0
+          ],
+          "hex": "#A4CCBF"
+        },
+        {
+          "nombre": "Facultad de Educación",
+          "cmyk": [
+            75,
+            47,
+            9,
+            0
+          ],
+          "hex": "#5B7AAB"
+        },
+        {
+          "nombre": "Facultad de Economía y Negocios",
+          "cmyk": [
+            3,
+            94,
+            98,
+            0
+          ],
+          "hex": "#C02B22"
+        }
+      ],
+      "notaAreas": "En el brandbook, el HTML de la Facultad de Ciencias aparece como #4E0B76; aquí se usa el que corresponde a su RGB (78, 111, 118)."
+    },
+    {
+      "id": "ip",
+      "nombre": "Instituto Profesional",
+      "sigla": "IP",
+      "corporativos": [
+        {
+          "nombre": "Verde corporativo",
+          "pantone": "3308 C",
+          "cmyk": [
+            100,
+            0,
+            60,
+            72
+          ],
+          "rgb": [
+            40,
+            70,
+            58
+          ],
+          "hex": "#284639",
+          "nota": "HEX oficial del brandbook y del manual de Experiencia Tomasina. Su RGB (40, 70, 58) equivale a #28463A: la diferencia no se nota."
+        }
+      ],
+      "complementarios": [
+        {
+          "nombre": "Celeste",
+          "pantone": "638 C",
+          "cmyk": [
+            85,
+            11,
+            17,
+            0
+          ],
+          "rgb": [
+            0,
+            165,
+            199
+          ],
+          "hex": "#00A5C8"
+        },
+        {
+          "nombre": "Azul cielo",
+          "pantone": "292 C",
+          "cmyk": [
+            50,
+            9,
+            0,
+            4
+          ],
+          "rgb": [
+            105,
+            179,
+            231
+          ],
+          "hex": "#69B3E7"
+        },
+        {
+          "nombre": "Azul acero",
+          "pantone": "5405 C",
+          "cmyk": [
+            68,
+            35,
+            17,
+            40
+          ],
+          "rgb": [
+            79,
+            117,
+            139
+          ],
+          "hex": "#4F758B"
+        }
+      ],
+      "areasTitulo": "Colores por área",
+      "areas": [
+        {
+          "nombre": "Área Administración",
+          "cmyk": [
+            3,
+            94,
+            100,
+            0
+          ],
+          "hex": "#C02B22"
+        },
+        {
+          "nombre": "Área Informática",
+          "cmyk": [
+            94,
+            80,
+            10,
+            28
+          ],
+          "hex": "#26396E"
+        },
+        {
+          "nombre": "Área Ciencias Sociales",
+          "cmyk": [
+            38,
+            54,
+            0,
+            0
+          ],
+          "hex": "#9F83B3"
+        },
+        {
+          "nombre": "Área Ingeniería",
+          "cmyk": [
+            60,
+            40,
+            47,
+            16
+          ],
+          "hex": "#6F7A73"
+        },
+        {
+          "nombre": "Área Comunicación",
+          "cmyk": [
+            18,
+            85,
+            0,
+            0
+          ],
+          "hex": "#B0438A"
+        },
+        {
+          "nombre": "Área Recursos Naturales",
+          "cmyk": [
+            55,
+            0,
+            81,
+            0
+          ],
+          "hex": "#97BB5B"
+        },
+        {
+          "nombre": "Área Diseño",
+          "cmyk": [
+            0,
+            62,
+            100,
+            0
+          ],
+          "hex": "#D47A1D"
+        },
+        {
+          "nombre": "Área Turismo y Gastronomía",
+          "cmyk": [
+            0,
+            50,
+            79,
+            0
+          ],
+          "hex": "#DC9549"
+        },
+        {
+          "nombre": "Área Educación",
+          "cmyk": [
+            75,
+            47,
+            9,
+            0
+          ],
+          "hex": "#5B7AAB"
+        }
+      ]
+    },
+    {
+      "id": "cft",
+      "nombre": "Centro de Formación Técnica",
+      "sigla": "CFT",
+      "corporativos": [
+        {
+          "nombre": "Verde corporativo",
+          "pantone": "3308 C",
+          "cmyk": [
+            100,
+            0,
+            60,
+            72
+          ],
+          "rgb": [
+            40,
+            70,
+            58
+          ],
+          "hex": "#284639",
+          "nota": "HEX oficial del brandbook y del manual de Experiencia Tomasina. Su RGB (40, 70, 58) equivale a #28463A: la diferencia no se nota."
+        }
+      ],
+      "complementarios": [
+        {
+          "nombre": "Violeta",
+          "pantone": "Violet C",
+          "cmyk": [
+            90,
+            99,
+            0,
+            0
+          ],
+          "rgb": [
+            68,
+            0,
+            153
+          ],
+          "hex": "#440099"
+        },
+        {
+          "nombre": "Verde agua",
+          "pantone": "3285 C",
+          "cmyk": [
+            98,
+            0,
+            59,
+            0
+          ],
+          "rgb": [
+            0,
+            150,
+            129
+          ],
+          "hex": "#009681"
+        },
+        {
+          "nombre": "Gris cálido",
+          "pantone": "423 C",
+          "cmyk": [
+            22,
+            14,
+            18,
+            45
+          ],
+          "rgb": [
+            137,
+            141,
+            141
+          ],
+          "hex": "#898D8D"
+        }
+      ],
+      "areasTitulo": "Colores por área",
+      "areas": [
+        {
+          "nombre": "Área Actividad Física y Deportes",
+          "cmyk": [
+            0,
+            27,
+            100,
+            0
+          ],
+          "hex": "#ECBF04"
+        },
+        {
+          "nombre": "Área Ingeniería",
+          "cmyk": [
+            60,
+            40,
+            47,
+            16
+          ],
+          "hex": "#6F7A73"
+        },
+        {
+          "nombre": "Área Administración",
+          "cmyk": [
+            3,
+            94,
+            100,
+            0
+          ],
+          "hex": "#C02B22"
+        },
+        {
+          "nombre": "Área Odontológica",
+          "cmyk": [
+            65,
+            0,
+            0,
+            0
+          ],
+          "hex": "#78BEE9"
+        },
+        {
+          "nombre": "Área Ciencias Sociales",
+          "cmyk": [
+            38,
+            54,
+            0,
+            0
+          ],
+          "hex": "#9F83B3"
+        },
+        {
+          "nombre": "Área Recursos Naturales",
+          "cmyk": [
+            55,
+            0,
+            81,
+            0
+          ],
+          "hex": "#97BB5B"
+        },
+        {
+          "nombre": "Área Comunicación",
+          "cmyk": [
+            18,
+            85,
+            0,
+            0
+          ],
+          "hex": "#B0438A"
+        },
+        {
+          "nombre": "Área Salud",
+          "cmyk": [
+            50,
+            0,
+            24,
+            0
+          ],
+          "hex": "#9FCBC7"
+        },
+        {
+          "nombre": "Área Educación",
+          "cmyk": [
+            75,
+            47,
+            9,
+            0
+          ],
+          "hex": "#5B7AAB"
+        },
+        {
+          "nombre": "Área Turismo y Gastronomía",
+          "cmyk": [
+            0,
+            50,
+            79,
+            0
+          ],
+          "hex": "#DC9549"
+        }
+      ]
+    },
+    {
+      "id": "ip-cft",
+      "nombre": "IP y CFT",
+      "sigla": "IP-CFT",
+      "corporativos": [
+        {
+          "nombre": "Verde corporativo",
+          "pantone": "3308 C",
+          "cmyk": [
+            100,
+            0,
+            60,
+            72
+          ],
+          "rgb": [
+            40,
+            70,
+            58
+          ],
+          "hex": "#284639",
+          "nota": "HEX oficial del brandbook y del manual de Experiencia Tomasina. Su RGB (40, 70, 58) equivale a #28463A: la diferencia no se nota."
+        }
+      ],
+      "complementarios": [
+        {
+          "nombre": "Celeste",
+          "pantone": "638 C",
+          "cmyk": [
+            85,
+            11,
+            17,
+            0
+          ],
+          "rgb": [
+            0,
+            165,
+            199
+          ],
+          "hex": "#00A5C8"
+        },
+        {
+          "nombre": "Violeta",
+          "pantone": "Violet C",
+          "cmyk": [
+            90,
+            99,
+            0,
+            0
+          ],
+          "rgb": [
+            68,
+            0,
+            153
+          ],
+          "hex": "#440099"
+        },
+        {
+          "nombre": "Gris azulado",
+          "pantone": "430 C",
+          "cmyk": [
+            33,
+            18,
+            13,
+            40
+          ],
+          "rgb": [
+            124,
+            135,
+            142
+          ],
+          "hex": "#7C878E"
+        }
+      ],
+      "areasTitulo": "Colores por área",
+      "areas": [
+        {
+          "nombre": "Área Administración",
+          "cmyk": [
+            3,
+            94,
+            100,
+            0
+          ],
+          "hex": "#C02B22"
+        },
+        {
+          "nombre": "Área Informática",
+          "cmyk": [
+            94,
+            80,
+            10,
+            28
+          ],
+          "hex": "#26396E"
+        },
+        {
+          "nombre": "Área Ciencias Sociales",
+          "cmyk": [
+            38,
+            54,
+            0,
+            0
+          ],
+          "hex": "#9F83B3"
+        },
+        {
+          "nombre": "Área Ingeniería",
+          "cmyk": [
+            60,
+            40,
+            47,
+            16
+          ],
+          "hex": "#6F7A73"
+        },
+        {
+          "nombre": "Área Comunicación",
+          "cmyk": [
+            18,
+            85,
+            0,
+            0
+          ],
+          "hex": "#B0438A"
+        },
+        {
+          "nombre": "Área Recursos Naturales",
+          "cmyk": [
+            55,
+            0,
+            81,
+            0
+          ],
+          "hex": "#97BB5B"
+        },
+        {
+          "nombre": "Área Diseño",
+          "cmyk": [
+            0,
+            62,
+            100,
+            0
+          ],
+          "hex": "#D47A1D"
+        },
+        {
+          "nombre": "Área Turismo y Gastronomía",
+          "cmyk": [
+            0,
+            50,
+            79,
+            0
+          ],
+          "hex": "#DC9549"
+        },
+        {
+          "nombre": "Área Educación",
+          "cmyk": [
+            75,
+            47,
+            9,
+            0
+          ],
+          "hex": "#5B7AAB"
+        },
+        {
+          "nombre": "Área Actividad Física y Deportes",
+          "cmyk": [
+            0,
+            27,
+            100,
+            0
+          ],
+          "hex": "#ECBF04"
+        },
+        {
+          "nombre": "Área Odontológica",
+          "cmyk": [
+            65,
+            0,
+            0,
+            0
+          ],
+          "hex": "#78BEE9"
+        },
+        {
+          "nombre": "Área Salud",
+          "cmyk": [
+            50,
+            0,
+            24,
+            0
+          ],
+          "hex": "#9FCBC7"
+        }
+      ]
+    },
+    {
+      "id": "et",
+      "nombre": "Experiencia Tomasina",
+      "sigla": "ET",
+      "corporativos": [
+        {
+          "nombre": "Verde corporativo",
+          "pantone": "3308 C",
+          "cmyk": [
+            100,
+            0,
+            60,
+            72
+          ],
+          "rgb": [
+            40,
+            70,
+            58
+          ],
+          "hex": "#284639",
+          "nota": "HEX oficial del brandbook y del manual de Experiencia Tomasina. Su RGB (40, 70, 58) equivale a #28463A: la diferencia no se nota."
+        }
+      ],
+      "complementarios": [
+        {
+          "nombre": "Verde complementario",
+          "pantone": "361 C",
+          "cmyk": [
+            80,
+            0,
+            100,
+            0
+          ],
+          "rgb": [
+            13,
+            177,
+            75
+          ],
+          "hex": "#0DB14B"
+        },
+        {
+          "nombre": "Beige",
+          "pantone": null,
+          "cmyk": [
+            18,
+            3,
+            21,
+            0
+          ],
+          "rgb": [
+            217,
+            215,
+            204
+          ],
+          "hex": "#D9D7CC"
+        },
+        {
+          "nombre": "Negro",
+          "pantone": null,
+          "cmyk": [
+            0,
+            0,
+            0,
+            100
+          ],
+          "rgb": [
+            0,
+            0,
+            0
+          ],
+          "hex": "#000000"
+        },
+        {
+          "nombre": "Amarillo ruta",
+          "pantone": null,
+          "cmyk": [
+            0,
+            7,
+            94,
+            3
+          ],
+          "rgb": [
+            247,
+            227,
+            52
+          ],
+          "hex": "#F7E334"
+        },
+        {
+          "nombre": "Verde agua ruta",
+          "pantone": null,
+          "cmyk": [
+            98,
+            0,
+            59,
+            0
+          ],
+          "rgb": [
+            0,
+            150,
+            135
+          ],
+          "hex": "#009687"
+        },
+        {
+          "nombre": "Lima ruta",
+          "pantone": null,
+          "cmyk": [
+            26,
+            1,
+            100,
+            10
+          ],
+          "rgb": [
+            195,
+            199,
+            36
+          ],
+          "hex": "#C3C724"
+        },
+        {
+          "nombre": "Celeste ruta",
+          "pantone": null,
+          "cmyk": [
+            85,
+            11,
+            17,
+            0
+          ],
+          "rgb": [
+            78,
+            159,
+            197
+          ],
+          "hex": "#4E9FC5"
+        },
+        {
+          "nombre": "Gris azul claro",
+          "pantone": null,
+          "cmyk": [
+            10,
+            1,
+            0,
+            18
+          ],
+          "rgb": [
+            207,
+            213,
+            222
+          ],
+          "hex": "#CFD5DE"
+        },
+        {
+          "nombre": "Gris verdoso claro",
+          "pantone": null,
+          "cmyk": [
+            17,
+            0,
+            6,
+            19
+          ],
+          "rgb": [
+            193,
+            205,
+            210
+          ],
+          "hex": "#C1CDD2"
+        },
+        {
+          "nombre": "Gris medio",
+          "pantone": null,
+          "cmyk": [
+            13,
+            0,
+            5,
+            41
+          ],
+          "rgb": [
+            157,
+            162,
+            168
+          ],
+          "hex": "#9DA2A8"
+        }
+      ],
+      "areasTitulo": "Colores de ilustraciones",
+      "areas": [
+        {
+          "nombre": "Ilustración",
+          "hex": "#EE2334",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#36B33F",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#DFBAAC",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#ACC913",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#D9C0D7",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#9C6B29",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#C1CAEB",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#E59B27",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#F9C2BB",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#DF4A20",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#E9D07C",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#C3A45F",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#D8561C",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#BFBF9C",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#A7ADCA",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#36A17D",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#DEAACE",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#499CDB",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#99CF2F",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#B1C8C7",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#2AA8CB",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#D27135",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#F7DE11",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#05AA90",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#705B87",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#D3A360",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#6777AA",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#BEB16E",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#F0BD9A",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#828A78",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#C2ACC0",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#FDE6B3",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#F8D788",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#AC8836",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#8D9A9A",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#828CA2",
+          "muestreado": true
+        },
+        {
+          "nombre": "Ilustración",
+          "hex": "#8E88AC",
+          "muestreado": true
+        }
+      ],
+      "notaAreas": "El manual no da códigos para los colores de ilustraciones: se muestrearon de la imagen del PDF y son aproximados."
     }
-   ],
-   "complementarios": [
-    {
-     "nombre": "Verde complementario",
-     "pantone": "361 C",
-     "cmyk": [
-      80,
-      0,
-      100,
-      0
-     ],
-     "rgb": [
-      13,
-      177,
-      75
-     ],
-     "hex": "#0DB14B",
-     "fuente": "HEX según el Manual Experiencia Tomasina (2026), que coincide con el CMYK 80/0/100/0 del Pantone 361 C. El brandbook 2020 traía por error #B7BF10."
-    }
-   ],
-   "areasTitulo": null,
-   "areas": []
-  },
-  {
-   "id": "ust",
-   "nombre": "Universidad Santo Tomás",
-   "sigla": "UST",
-   "corporativos": [
-    {
-     "nombre": "Verde corporativo",
-     "pantone": "3308 C",
-     "cmyk": [
-      100,
-      0,
-      60,
-      72
-     ],
-     "rgb": [
-      40,
-      70,
-      58
-     ],
-     "hex": "#284639",
-     "nota": "HEX oficial del brandbook y del manual de Experiencia Tomasina. Su RGB (40, 70, 58) equivale a #28463A: la diferencia no se nota."
-    }
-   ],
-   "complementarios": [
-    {
-     "nombre": "Lima",
-     "pantone": "583 C",
-     "cmyk": [
-      26,
-      1,
-      100,
-      10
-     ],
-     "rgb": [
-      183,
-      191,
-      16
-     ],
-     "hex": "#B7BF10"
-    },
-    {
-     "nombre": "Oliva",
-     "pantone": "7491 C",
-     "cmyk": [
-      47,
-      11,
-      92,
-      39
-     ],
-     "rgb": [
-      121,
-      134,
-      60
-     ],
-     "hex": "#79863C"
-    },
-    {
-     "nombre": "Verde hoja",
-     "pantone": "364 C",
-     "cmyk": [
-      71,
-      4,
-      100,
-      45
-     ],
-     "rgb": [
-      74,
-      119,
-      41
-     ],
-     "hex": "#4A7729"
-    }
-   ],
-   "areasTitulo": "Colores por facultad",
-   "areas": [
-    {
-     "nombre": "Facultad de Ciencias",
-     "cmyk": [
-      76,
-      37,
-      40,
-      22
-     ],
-     "hex": "#4E6F76"
-    },
-    {
-     "nombre": "Facultad de Ingeniería",
-     "cmyk": [
-      60,
-      40,
-      47,
-      16
-     ],
-     "hex": "#6F7A73"
-    },
-    {
-     "nombre": "Facultad de Ciencias Sociales y Comunicaciones",
-     "cmyk": [
-      38,
-      54,
-      0,
-      0
-     ],
-     "hex": "#9F83B3"
-    },
-    {
-     "nombre": "Facultad de Recursos Naturales y Medicina Veterinaria",
-     "cmyk": [
-      55,
-      0,
-      81,
-      0
-     ],
-     "hex": "#97BB5B"
-    },
-    {
-     "nombre": "Facultad de Derecho",
-     "cmyk": [
-      31,
-      95,
-      55,
-      19
-     ],
-     "hex": "#852746"
-    },
-    {
-     "nombre": "Facultad de Salud",
-     "cmyk": [
-      48,
-      0,
-      29,
-      0
-     ],
-     "hex": "#A4CCBF"
-    },
-    {
-     "nombre": "Facultad de Educación",
-     "cmyk": [
-      75,
-      47,
-      9,
-      0
-     ],
-     "hex": "#5B7AAB"
-    },
-    {
-     "nombre": "Facultad de Economía y Negocios",
-     "cmyk": [
-      3,
-      94,
-      98,
-      0
-     ],
-     "hex": "#C02B22"
-    }
-   ],
-   "notaAreas": "En el brandbook, el HTML de la Facultad de Ciencias aparece como #4E0B76; aquí se usa el que corresponde a su RGB (78, 111, 118)."
-  },
-  {
-   "id": "ip",
-   "nombre": "Instituto Profesional",
-   "sigla": "IP",
-   "corporativos": [
-    {
-     "nombre": "Verde corporativo",
-     "pantone": "3308 C",
-     "cmyk": [
-      100,
-      0,
-      60,
-      72
-     ],
-     "rgb": [
-      40,
-      70,
-      58
-     ],
-     "hex": "#284639",
-     "nota": "HEX oficial del brandbook y del manual de Experiencia Tomasina. Su RGB (40, 70, 58) equivale a #28463A: la diferencia no se nota."
-    }
-   ],
-   "complementarios": [
-    {
-     "nombre": "Celeste",
-     "pantone": "638 C",
-     "cmyk": [
-      85,
-      11,
-      17,
-      0
-     ],
-     "rgb": [
-      0,
-      165,
-      199
-     ],
-     "hex": "#00A5C8"
-    },
-    {
-     "nombre": "Azul cielo",
-     "pantone": "292 C",
-     "cmyk": [
-      50,
-      9,
-      0,
-      4
-     ],
-     "rgb": [
-      105,
-      179,
-      231
-     ],
-     "hex": "#69B3E7"
-    },
-    {
-     "nombre": "Azul acero",
-     "pantone": "5405 C",
-     "cmyk": [
-      68,
-      35,
-      17,
-      40
-     ],
-     "rgb": [
-      79,
-      117,
-      139
-     ],
-     "hex": "#4F758B"
-    }
-   ],
-   "areasTitulo": "Colores por área",
-   "areas": [
-    {
-     "nombre": "Área Administración",
-     "cmyk": [
-      3,
-      94,
-      100,
-      0
-     ],
-     "hex": "#C02B22"
-    },
-    {
-     "nombre": "Área Informática",
-     "cmyk": [
-      94,
-      80,
-      10,
-      28
-     ],
-     "hex": "#26396E"
-    },
-    {
-     "nombre": "Área Ciencias Sociales",
-     "cmyk": [
-      38,
-      54,
-      0,
-      0
-     ],
-     "hex": "#9F83B3"
-    },
-    {
-     "nombre": "Área Ingeniería",
-     "cmyk": [
-      60,
-      40,
-      47,
-      16
-     ],
-     "hex": "#6F7A73"
-    },
-    {
-     "nombre": "Área Comunicación",
-     "cmyk": [
-      18,
-      85,
-      0,
-      0
-     ],
-     "hex": "#B0438A"
-    },
-    {
-     "nombre": "Área Recursos Naturales",
-     "cmyk": [
-      55,
-      0,
-      81,
-      0
-     ],
-     "hex": "#97BB5B"
-    },
-    {
-     "nombre": "Área Diseño",
-     "cmyk": [
-      0,
-      62,
-      100,
-      0
-     ],
-     "hex": "#D47A1D"
-    },
-    {
-     "nombre": "Área Turismo y Gastronomía",
-     "cmyk": [
-      0,
-      50,
-      79,
-      0
-     ],
-     "hex": "#DC9549"
-    },
-    {
-     "nombre": "Área Educación",
-     "cmyk": [
-      75,
-      47,
-      9,
-      0
-     ],
-     "hex": "#5B7AAB"
-    }
-   ]
-  },
-  {
-   "id": "cft",
-   "nombre": "Centro de Formación Técnica",
-   "sigla": "CFT",
-   "corporativos": [
-    {
-     "nombre": "Verde corporativo",
-     "pantone": "3308 C",
-     "cmyk": [
-      100,
-      0,
-      60,
-      72
-     ],
-     "rgb": [
-      40,
-      70,
-      58
-     ],
-     "hex": "#284639",
-     "nota": "HEX oficial del brandbook y del manual de Experiencia Tomasina. Su RGB (40, 70, 58) equivale a #28463A: la diferencia no se nota."
-    }
-   ],
-   "complementarios": [
-    {
-     "nombre": "Violeta",
-     "pantone": "Violet C",
-     "cmyk": [
-      90,
-      99,
-      0,
-      0
-     ],
-     "rgb": [
-      68,
-      0,
-      153
-     ],
-     "hex": "#440099"
-    },
-    {
-     "nombre": "Verde agua",
-     "pantone": "3285 C",
-     "cmyk": [
-      98,
-      0,
-      59,
-      0
-     ],
-     "rgb": [
-      0,
-      150,
-      129
-     ],
-     "hex": "#009681"
-    },
-    {
-     "nombre": "Gris cálido",
-     "pantone": "423 C",
-     "cmyk": [
-      22,
-      14,
-      18,
-      45
-     ],
-     "rgb": [
-      137,
-      141,
-      141
-     ],
-     "hex": "#898D8D"
-    }
-   ],
-   "areasTitulo": "Colores por área",
-   "areas": [
-    {
-     "nombre": "Área Actividad Física y Deportes",
-     "cmyk": [
-      0,
-      27,
-      100,
-      0
-     ],
-     "hex": "#ECBF04"
-    },
-    {
-     "nombre": "Área Ingeniería",
-     "cmyk": [
-      60,
-      40,
-      47,
-      16
-     ],
-     "hex": "#6F7A73"
-    },
-    {
-     "nombre": "Área Administración",
-     "cmyk": [
-      3,
-      94,
-      100,
-      0
-     ],
-     "hex": "#C02B22"
-    },
-    {
-     "nombre": "Área Odontológica",
-     "cmyk": [
-      65,
-      0,
-      0,
-      0
-     ],
-     "hex": "#78BEE9"
-    },
-    {
-     "nombre": "Área Ciencias Sociales",
-     "cmyk": [
-      38,
-      54,
-      0,
-      0
-     ],
-     "hex": "#9F83B3"
-    },
-    {
-     "nombre": "Área Recursos Naturales",
-     "cmyk": [
-      55,
-      0,
-      81,
-      0
-     ],
-     "hex": "#97BB5B"
-    },
-    {
-     "nombre": "Área Comunicación",
-     "cmyk": [
-      18,
-      85,
-      0,
-      0
-     ],
-     "hex": "#B0438A"
-    },
-    {
-     "nombre": "Área Salud",
-     "cmyk": [
-      50,
-      0,
-      24,
-      0
-     ],
-     "hex": "#9FCBC7"
-    },
-    {
-     "nombre": "Área Educación",
-     "cmyk": [
-      75,
-      47,
-      9,
-      0
-     ],
-     "hex": "#5B7AAB"
-    },
-    {
-     "nombre": "Área Turismo y Gastronomía",
-     "cmyk": [
-      0,
-      50,
-      79,
-      0
-     ],
-     "hex": "#DC9549"
-    }
-   ]
-  },
-  {
-   "id": "ip-cft",
-   "nombre": "IP y CFT",
-   "sigla": "IP-CFT",
-   "corporativos": [
-    {
-     "nombre": "Verde corporativo",
-     "pantone": "3308 C",
-     "cmyk": [
-      100,
-      0,
-      60,
-      72
-     ],
-     "rgb": [
-      40,
-      70,
-      58
-     ],
-     "hex": "#284639",
-     "nota": "HEX oficial del brandbook y del manual de Experiencia Tomasina. Su RGB (40, 70, 58) equivale a #28463A: la diferencia no se nota."
-    }
-   ],
-   "complementarios": [
-    {
-     "nombre": "Celeste",
-     "pantone": "638 C",
-     "cmyk": [
-      85,
-      11,
-      17,
-      0
-     ],
-     "rgb": [
-      0,
-      165,
-      199
-     ],
-     "hex": "#00A5C8"
-    },
-    {
-     "nombre": "Violeta",
-     "pantone": "Violet C",
-     "cmyk": [
-      90,
-      99,
-      0,
-      0
-     ],
-     "rgb": [
-      68,
-      0,
-      153
-     ],
-     "hex": "#440099"
-    },
-    {
-     "nombre": "Gris azulado",
-     "pantone": "430 C",
-     "cmyk": [
-      33,
-      18,
-      13,
-      40
-     ],
-     "rgb": [
-      124,
-      135,
-      142
-     ],
-     "hex": "#7C878E"
-    }
-   ],
-   "areasTitulo": "Colores por área",
-   "areas": [
-    {
-     "nombre": "Área Administración",
-     "cmyk": [
-      3,
-      94,
-      100,
-      0
-     ],
-     "hex": "#C02B22"
-    },
-    {
-     "nombre": "Área Informática",
-     "cmyk": [
-      94,
-      80,
-      10,
-      28
-     ],
-     "hex": "#26396E"
-    },
-    {
-     "nombre": "Área Ciencias Sociales",
-     "cmyk": [
-      38,
-      54,
-      0,
-      0
-     ],
-     "hex": "#9F83B3"
-    },
-    {
-     "nombre": "Área Ingeniería",
-     "cmyk": [
-      60,
-      40,
-      47,
-      16
-     ],
-     "hex": "#6F7A73"
-    },
-    {
-     "nombre": "Área Comunicación",
-     "cmyk": [
-      18,
-      85,
-      0,
-      0
-     ],
-     "hex": "#B0438A"
-    },
-    {
-     "nombre": "Área Recursos Naturales",
-     "cmyk": [
-      55,
-      0,
-      81,
-      0
-     ],
-     "hex": "#97BB5B"
-    },
-    {
-     "nombre": "Área Diseño",
-     "cmyk": [
-      0,
-      62,
-      100,
-      0
-     ],
-     "hex": "#D47A1D"
-    },
-    {
-     "nombre": "Área Turismo y Gastronomía",
-     "cmyk": [
-      0,
-      50,
-      79,
-      0
-     ],
-     "hex": "#DC9549"
-    },
-    {
-     "nombre": "Área Educación",
-     "cmyk": [
-      75,
-      47,
-      9,
-      0
-     ],
-     "hex": "#5B7AAB"
-    },
-    {
-     "nombre": "Área Actividad Física y Deportes",
-     "cmyk": [
-      0,
-      27,
-      100,
-      0
-     ],
-     "hex": "#ECBF04"
-    },
-    {
-     "nombre": "Área Odontológica",
-     "cmyk": [
-      65,
-      0,
-      0,
-      0
-     ],
-     "hex": "#78BEE9"
-    },
-    {
-     "nombre": "Área Salud",
-     "cmyk": [
-      50,
-      0,
-      24,
-      0
-     ],
-     "hex": "#9FCBC7"
-    }
-   ]
-  },
-  {
-   "id": "et",
-   "nombre": "Experiencia Tomasina",
-   "sigla": "ET",
-   "corporativos": [
-    {
-     "nombre": "Verde corporativo",
-     "pantone": "3308 C",
-     "cmyk": [
-      100,
-      0,
-      60,
-      72
-     ],
-     "rgb": [
-      40,
-      70,
-      58
-     ],
-     "hex": "#284639",
-     "nota": "HEX oficial del brandbook y del manual de Experiencia Tomasina. Su RGB (40, 70, 58) equivale a #28463A: la diferencia no se nota."
-    }
-   ],
-   "complementarios": [
-    {
-     "nombre": "Verde complementario",
-     "pantone": "361 C",
-     "cmyk": [
-      80,
-      0,
-      100,
-      0
-     ],
-     "rgb": [
-      13,
-      177,
-      75
-     ],
-     "hex": "#0DB14B"
-    },
-    {
-     "nombre": "Beige",
-     "pantone": null,
-     "cmyk": [
-      18,
-      3,
-      21,
-      0
-     ],
-     "rgb": [
-      217,
-      215,
-      204
-     ],
-     "hex": "#D9D7CC"
-    },
-    {
-     "nombre": "Negro",
-     "pantone": null,
-     "cmyk": [
-      0,
-      0,
-      0,
-      100
-     ],
-     "rgb": [
-      0,
-      0,
-      0
-     ],
-     "hex": "#000000"
-    },
-    {
-     "nombre": "Amarillo ruta",
-     "pantone": null,
-     "cmyk": [
-      0,
-      7,
-      94,
-      3
-     ],
-     "rgb": [
-      247,
-      227,
-      52
-     ],
-     "hex": "#F7E334"
-    },
-    {
-     "nombre": "Verde agua ruta",
-     "pantone": null,
-     "cmyk": [
-      98,
-      0,
-      59,
-      0
-     ],
-     "rgb": [
-      0,
-      150,
-      135
-     ],
-     "hex": "#009687"
-    },
-    {
-     "nombre": "Lima ruta",
-     "pantone": null,
-     "cmyk": [
-      26,
-      1,
-      100,
-      10
-     ],
-     "rgb": [
-      195,
-      199,
-      36
-     ],
-     "hex": "#C3C724"
-    },
-    {
-     "nombre": "Celeste ruta",
-     "pantone": null,
-     "cmyk": [
-      85,
-      11,
-      17,
-      0
-     ],
-     "rgb": [
-      78,
-      159,
-      197
-     ],
-     "hex": "#4E9FC5"
-    },
-    {
-     "nombre": "Gris azul claro",
-     "pantone": null,
-     "cmyk": [
-      10,
-      1,
-      0,
-      18
-     ],
-     "rgb": [
-      207,
-      213,
-      222
-     ],
-     "hex": "#CFD5DE"
-    },
-    {
-     "nombre": "Gris verdoso claro",
-     "pantone": null,
-     "cmyk": [
-      17,
-      0,
-      6,
-      19
-     ],
-     "rgb": [
-      193,
-      205,
-      210
-     ],
-     "hex": "#C1CDD2"
-    },
-    {
-     "nombre": "Gris medio",
-     "pantone": null,
-     "cmyk": [
-      13,
-      0,
-      5,
-      41
-     ],
-     "rgb": [
-      157,
-      162,
-      168
-     ],
-     "hex": "#9DA2A8"
-    }
-   ],
-   "areasTitulo": "Colores de ilustraciones",
-   "areas": [
-    {
-     "nombre": "Ilustración",
-     "hex": "#EE2334",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#36B33F",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#DFBAAC",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#ACC913",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#D9C0D7",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#9C6B29",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#C1CAEB",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#E59B27",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#F9C2BB",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#DF4A20",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#E9D07C",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#C3A45F",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#D8561C",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#BFBF9C",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#A7ADCA",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#36A17D",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#DEAACE",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#499CDB",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#99CF2F",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#B1C8C7",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#2AA8CB",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#D27135",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#F7DE11",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#05AA90",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#705B87",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#D3A360",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#6777AA",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#BEB16E",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#F0BD9A",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#828A78",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#C2ACC0",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#FDE6B3",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#F8D788",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#AC8836",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#8D9A9A",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#828CA2",
-     "muestreado": true
-    },
-    {
-     "nombre": "Ilustración",
-     "hex": "#8E88AC",
-     "muestreado": true
-    }
-   ],
-   "notaAreas": "El manual no da códigos para los colores de ilustraciones: se muestrearon de la imagen del PDF y son aproximados."
-  }
- ],
- "tamanoMinimo": {
-  "mm": 22,
-  "px": 83
- },
- "logos": {
-  "grupos": [
-   {
-    "id": "institucionales",
-    "nombre": "Institucionales"
-   },
-   {
-    "id": "dae",
-    "nombre": "DAE"
-   },
-   {
-    "id": "pbsm",
-    "nombre": "PBSM"
-   }
   ],
-  "colores": {
-   "color": null,
-   "blanco": "#FFFFFF",
-   "negro": "#000000"
+  "tamanoMinimo": {
+    "mm": 22,
+    "px": 83
   },
-  "fondos": {
-   "sin": null,
-   "blanco": "#FFFFFF",
-   "negro": "#000000",
-   "verde": "#284639"
-  },
-  "permitidos": {
-   "color": [
-    "sin",
-    "blanco"
-   ],
-   "blanco": [
-    "sin",
-    "negro",
-    "verde"
-   ],
-   "negro": [
-    "sin",
-    "blanco"
-   ]
-  },
-  "pdf": {
-   "verticalAltoMm": 100,
-   "horizontalAnchoMm": 150
-  },
-  "lista": [
-   {
-    "id": "st",
-    "grupo": "institucionales",
-    "nombre": "Santo Tomás",
-    "sigla": "ST",
-    "tipo": "vector",
-    "orientaciones": {
-     "vertical": {
-      "base": "marca/logos/st-vertical.svg",
-      "calado": "marca/logos/st-vertical-calado.svg",
-      "modulo": 0.17
-     },
-     "horizontal": {
-      "base": "marca/logos/st-horizontal.svg",
-      "calado": "marca/logos/st-horizontal-calado.svg",
-      "modulo": 0.34
-     }
-    }
-   },
-   {
-    "id": "ust",
-    "grupo": "institucionales",
-    "nombre": "Universidad Santo Tomás",
-    "sigla": "UST",
-    "tipo": "vector",
-    "orientaciones": {
-     "vertical": {
-      "base": "marca/logos/ust-vertical.svg",
-      "calado": "marca/logos/ust-vertical-calado.svg",
-      "modulo": 0.17
-     },
-     "horizontal": {
-      "base": "marca/logos/ust-horizontal.svg",
-      "calado": "marca/logos/ust-horizontal-calado.svg",
-      "modulo": 0.3
-     }
-    }
-   },
-   {
-    "id": "ip",
-    "grupo": "institucionales",
-    "nombre": "Instituto Profesional",
-    "sigla": "IP",
-    "tipo": "vector",
-    "orientaciones": {
-     "vertical": {
-      "base": "marca/logos/ip-vertical.svg",
-      "calado": "marca/logos/ip-vertical-calado.svg",
-      "modulo": 0.15
-     },
-     "horizontal": {
-      "base": "marca/logos/ip-horizontal.svg",
-      "calado": "marca/logos/ip-horizontal-calado.svg",
-      "modulo": 0.31
-     }
-    }
-   },
-   {
-    "id": "cft",
-    "grupo": "institucionales",
-    "nombre": "Centro de Formación Técnica",
-    "sigla": "CFT",
-    "tipo": "vector",
-    "orientaciones": {
-     "vertical": {
-      "base": "marca/logos/cft-vertical.svg",
-      "calado": "marca/logos/cft-vertical-calado.svg",
-      "modulo": 0.15
-     },
-     "horizontal": {
-      "base": "marca/logos/cft-horizontal.svg",
-      "calado": "marca/logos/cft-horizontal-calado.svg",
-      "modulo": 0.31
-     }
-    }
-   },
-   {
-    "id": "ip-cft",
-    "grupo": "institucionales",
-    "nombre": "IP y CFT",
-    "sigla": "IP-CFT",
-    "tipo": "vector",
-    "orientaciones": {
-     "vertical": {
-      "base": "marca/logos/ip-cft-vertical.svg",
-      "calado": "marca/logos/ip-cft-vertical-calado.svg",
-      "modulo": 0.14
-     },
-     "horizontal": {
-      "base": "marca/logos/ip-cft-horizontal.svg",
-      "calado": "marca/logos/ip-cft-horizontal-calado.svg",
-      "modulo": 0.28
-     }
-    }
-   },
-   {
-    "id": "dae",
-    "grupo": "dae",
-    "nombre": "Dirección de Asuntos Estudiantiles",
-    "sigla": "DAE",
-    "tipo": "vector",
-    "orientaciones": {
-     "horizontal": {
-      "base": "marca/logos/dae.svg",
-      "modulo": 0.27
-     }
-    }
-   },
-   {
-    "id": "pbsm",
-    "grupo": "pbsm",
-    "nombre": "Programa de Bienestar y Salud Mental",
-    "sigla": "PBSM",
-    "tipo": "imagen",
-    "versiones": [
-     "color"
+  "logos": {
+    "grupos": [
+      {
+        "id": "institucionales",
+        "nombre": "Institucionales"
+      },
+      {
+        "id": "dae",
+        "nombre": "DAE"
+      },
+      {
+        "id": "pbsm",
+        "nombre": "PBSM"
+      },
+      {
+        "id": "et",
+        "nombre": "Experiencia Tomasina"
+      }
     ],
-    "fondos": [
-     "sin",
-     "blanco"
-    ],
-    "orientaciones": {
-     "horizontal": {
-      "base": "marca/logos/pbsm.png",
-      "modulo": 0.1
-     }
+    "colores": {
+      "color": null,
+      "blanco": "#FFFFFF",
+      "negro": "#000000",
+      "verde": "#284639"
     },
-    "nota": "Solo existe en PNG y a color. Para versiones en blanco o negro, o un PDF vectorial, hay que pedir el archivo vectorial a quien lo diseñó.",
+    "fondos": {
+      "sin": null,
+      "blanco": "#FFFFFF",
+      "negro": "#000000",
+      "verde": "#284639",
+      "beige": "#D9D7CC",
+      "verde2": "#0DB14B"
+    },
+    "permitidos": {
+      "color": [
+        "sin",
+        "blanco"
+      ],
+      "blanco": [
+        "sin",
+        "negro",
+        "verde"
+      ],
+      "negro": [
+        "sin",
+        "blanco"
+      ]
+    },
     "pdf": {
-     "altoMm": 100
+      "verticalAltoMm": 100,
+      "horizontalAnchoMm": 150
+    },
+    "lista": [
+      {
+        "id": "st",
+        "grupo": "institucionales",
+        "nombre": "Santo Tomás",
+        "sigla": "ST",
+        "tipo": "vector",
+        "orientaciones": {
+          "vertical": {
+            "base": "marca/logos/st-vertical.svg",
+            "calado": "marca/logos/st-vertical-calado.svg",
+            "modulo": 0.17
+          },
+          "horizontal": {
+            "base": "marca/logos/st-horizontal.svg",
+            "calado": "marca/logos/st-horizontal-calado.svg",
+            "modulo": 0.34
+          }
+        }
+      },
+      {
+        "id": "ust",
+        "grupo": "institucionales",
+        "nombre": "Universidad Santo Tomás",
+        "sigla": "UST",
+        "tipo": "vector",
+        "orientaciones": {
+          "vertical": {
+            "base": "marca/logos/ust-vertical.svg",
+            "calado": "marca/logos/ust-vertical-calado.svg",
+            "modulo": 0.17
+          },
+          "horizontal": {
+            "base": "marca/logos/ust-horizontal.svg",
+            "calado": "marca/logos/ust-horizontal-calado.svg",
+            "modulo": 0.3
+          }
+        }
+      },
+      {
+        "id": "ip",
+        "grupo": "institucionales",
+        "nombre": "Instituto Profesional",
+        "sigla": "IP",
+        "tipo": "vector",
+        "orientaciones": {
+          "vertical": {
+            "base": "marca/logos/ip-vertical.svg",
+            "calado": "marca/logos/ip-vertical-calado.svg",
+            "modulo": 0.15
+          },
+          "horizontal": {
+            "base": "marca/logos/ip-horizontal.svg",
+            "calado": "marca/logos/ip-horizontal-calado.svg",
+            "modulo": 0.31
+          }
+        }
+      },
+      {
+        "id": "cft",
+        "grupo": "institucionales",
+        "nombre": "Centro de Formación Técnica",
+        "sigla": "CFT",
+        "tipo": "vector",
+        "orientaciones": {
+          "vertical": {
+            "base": "marca/logos/cft-vertical.svg",
+            "calado": "marca/logos/cft-vertical-calado.svg",
+            "modulo": 0.15
+          },
+          "horizontal": {
+            "base": "marca/logos/cft-horizontal.svg",
+            "calado": "marca/logos/cft-horizontal-calado.svg",
+            "modulo": 0.31
+          }
+        }
+      },
+      {
+        "id": "ip-cft",
+        "grupo": "institucionales",
+        "nombre": "IP y CFT",
+        "sigla": "IP-CFT",
+        "tipo": "vector",
+        "orientaciones": {
+          "vertical": {
+            "base": "marca/logos/ip-cft-vertical.svg",
+            "calado": "marca/logos/ip-cft-vertical-calado.svg",
+            "modulo": 0.14
+          },
+          "horizontal": {
+            "base": "marca/logos/ip-cft-horizontal.svg",
+            "calado": "marca/logos/ip-cft-horizontal-calado.svg",
+            "modulo": 0.28
+          }
+        }
+      },
+      {
+        "id": "dae",
+        "grupo": "dae",
+        "nombre": "Dirección de Asuntos Estudiantiles",
+        "sigla": "DAE",
+        "tipo": "vector",
+        "orientaciones": {
+          "horizontal": {
+            "base": "marca/logos/dae.svg",
+            "modulo": 0.27
+          }
+        }
+      },
+      {
+        "id": "pbsm",
+        "grupo": "pbsm",
+        "nombre": "Programa de Bienestar y Salud Mental",
+        "sigla": "PBSM",
+        "tipo": "imagen",
+        "versiones": [
+          "color"
+        ],
+        "fondos": [
+          "sin",
+          "blanco"
+        ],
+        "orientaciones": {
+          "horizontal": {
+            "base": "marca/logos/pbsm.png",
+            "modulo": 0.1
+          }
+        },
+        "nota": "Solo existe en PNG y a color. Para versiones en blanco o negro, o un PDF vectorial, hay que pedir el archivo vectorial a quien lo diseñó.",
+        "pdf": {
+          "altoMm": 100
+        }
+      },
+      {
+        "id": "et",
+        "grupo": "et",
+        "nombre": "Experiencia Tomasina",
+        "sigla": "ET",
+        "tipo": "vector",
+        "versiones": [
+          "color",
+          "verde",
+          "blanco"
+        ],
+        "permitidos": {
+          "color": [
+            "sin",
+            "blanco",
+            "beige",
+            "verde",
+            "verde2"
+          ],
+          "verde": [
+            "sin",
+            "blanco",
+            "beige"
+          ],
+          "blanco": [
+            "sin",
+            "negro",
+            "verde",
+            "verde2"
+          ]
+        },
+        "calados": {
+          "verde": {
+            "#284639": "#FFFFFF"
+          },
+          "verde2": {
+            "#0DB14B": "#FFFFFF"
+          }
+        },
+        "orientaciones": {
+          "vertical": {
+            "base": "marca/logos/et-vertical.svg",
+            "modulo": 0.14
+          },
+          "horizontal": {
+            "base": "marca/logos/et-horizontal.svg",
+            "modulo": 0.4
+          }
+        },
+        "nota": "Logotipización del Manual Gráfico Experiencia Tomasina 2026. Sobre los verdes principales, la palabra del mismo verde se cala en blanco (p. 12). La versión de 1 color usa el verde institucional (p. 11)."
+      }
+    ]
+  },
+  "paletas": {
+    "marcas": [
+      {
+        "id": "st",
+        "nombre": "ST",
+        "instituciones": [
+          "st",
+          "ust",
+          "ip",
+          "cft",
+          "ip-cft"
+        ],
+        "descripcion": "Paraguas: todos los colores de UST, IP y CFT",
+        "extra": "áreas y facultades"
+      },
+      {
+        "id": "ust",
+        "nombre": "UST",
+        "instituciones": [
+          "ust"
+        ],
+        "extra": "facultades"
+      },
+      {
+        "id": "ip",
+        "nombre": "IP",
+        "instituciones": [
+          "ip"
+        ],
+        "extra": "áreas"
+      },
+      {
+        "id": "cft",
+        "nombre": "CFT",
+        "instituciones": [
+          "cft"
+        ],
+        "extra": "áreas"
+      },
+      {
+        "id": "et",
+        "nombre": "Exp. Tomasina",
+        "instituciones": [
+          "et"
+        ],
+        "extra": "colores de ilustraciones"
+      }
+    ],
+    "ancla": "#284639",
+    "proporciones": {
+      "4": [
+        60,
+        20,
+        15,
+        5
+      ],
+      "3": [
+        60,
+        30,
+        10
+      ]
     }
-   }
-  ]
- },
- "paletas": {
-  "marcas": [
-   {
-    "id": "st",
-    "nombre": "ST",
-    "instituciones": [
-     "st",
-     "ust",
-     "ip",
-     "cft",
-     "ip-cft"
-    ],
-    "descripcion": "Paraguas: todos los colores de UST, IP y CFT",
-    "extra": "áreas y facultades"
-   },
-   {
-    "id": "ust",
-    "nombre": "UST",
-    "instituciones": [
-     "ust"
-    ],
-    "extra": "facultades"
-   },
-   {
-    "id": "ip",
-    "nombre": "IP",
-    "instituciones": [
-     "ip"
-    ],
-    "extra": "áreas"
-   },
-   {
-    "id": "cft",
-    "nombre": "CFT",
-    "instituciones": [
-     "cft"
-    ],
-    "extra": "áreas"
-   },
-   {
-    "id": "et",
-    "nombre": "Exp. Tomasina",
-    "instituciones": [
-     "et"
-    ],
-    "extra": "colores de ilustraciones"
-   }
-  ],
-  "ancla": "#284639",
-  "proporciones": {
-   "4": [
-    60,
-    20,
-    15,
-    5
-   ],
-   "3": [
-    60,
-    30,
-    10
-   ]
   }
- }
 }

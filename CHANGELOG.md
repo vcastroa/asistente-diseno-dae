@@ -2,6 +2,24 @@
 
 Cada actualización del sitio sube el número de versión (`SITIO.version` en `herramientas/registro.js`) y se anota aquí, de la más nueva a la más antigua. Se ve en el pie del menú lateral y en *Acerca de*.
 
+## v0.05 · 30 dic 2026
+
+**Recursos Experiencia Tomasina (herramienta nueva)**
+- Galería con 61 recursos vectoriales sacados de los archivos originales de ET: 12 hitos, 14 pines, 26 elementos de apoyo y 9 personajes.
+- Hitos con fondo o sin fondo, y con o sin el nombre del hito.
+- Elementos por categoría: cielo (sol, nubes, pájaros, avión de papel), destellos, trazos, plantas y flores, objetos y flechas de la ruta.
+- Descarga en PNG, JPG, PDF vectorial o SVG, con fondo transparente, blanco o beige ET. PNG de 500, 1000 o 2000 px.
+- Botón Copiar imagen para pegar directo en PowerPoint.
+
+**Generador de logos**
+- Se suma Experiencia Tomasina, vertical y horizontal, con las reglas de su manual: versión a color, 1 color (verde institucional) y blanca; fondos beige ET y verde 361 C; sobre los verdes principales, la palabra del mismo verde se cala en blanco.
+
+**Generador de paletas v3**
+- "Libre" pasa a llamarse "Con matices", y "Continua" pasa a "Degradado", en un botón aparte de la escala estricta → con matices → inspirada.
+- Candado abierto en vez de círculo vacío para los colores sueltos.
+- Lápiz en cada color para editarlo con el selector de color. El color editado queda fijo y se marca como "Editado a mano".
+- Los enlaces creados con la v2 (`t=libre`, `t=continua`) siguen funcionando.
+
 ## v0.04 · 30 nov 2026
 
 **Generador de paletas v2**

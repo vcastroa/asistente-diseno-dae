@@ -1,10 +1,10 @@
-// Generador de paletas v2 (v0.04)
+// Generador de paletas v3 (v0.05)
 // Cinco marcas (ST paraguas, UST, IP, CFT, Experiencia Tomasina) × cuatro tipos de paleta:
 //   estricta  → solo colores oficiales
-//   libre     → colores oficiales con variaciones de luz y saturación (el tono se mantiene)
+//   matices   → colores oficiales con variaciones de luz y saturación (el tono se mantiene)
 //   inspirada → tonos nuevos con reglas de armonía, con la luz y saturación promedio de la marca
-//   continua  → transición entre dos colores oficiales
-// Con candados, origen de cada color, historial, vista previa 60-20-15-5, revisión de daltonismo,
+//   degradado → transición entre dos colores oficiales (va aparte: no es parte de la escala de libertad)
+// Con candados, edición manual de cada color, origen de cada color, historial, vista previa 60-20-15-5, revisión de daltonismo,
 // enlace compartible y exportación. Todos los datos salen de marca/marca.json.
 import {
   hexAOklch, oklchAHex, hexAOklab, oklabAHex, contraste, tintaSobre, normalizarHex, rgbTexto,
@@ -14,10 +14,12 @@ import { el, icono, copiar, descargar, segmentado, pasoNumerico, grupo, slug, to
 
 const TIPOS = [
   { valor: 'estricta', etiqueta: 'Estricta', desc: 'Solo colores oficiales del manual, sin modificar.' },
-  { valor: 'libre', etiqueta: 'Libre', desc: 'Colores del manual con variaciones de luz y saturación. El tono se mantiene.' },
+  { valor: 'matices', etiqueta: 'Con matices', desc: 'Colores del manual con variaciones de luz y saturación. El tono se mantiene.' },
   { valor: 'inspirada', etiqueta: 'Inspirada', desc: 'Suma tonos nuevos con reglas de armonía, con la luz y saturación promedio de la marca.' },
-  { valor: 'continua', etiqueta: 'Continua', desc: 'Transición entre dos colores oficiales.' },
+  { valor: 'degradado', etiqueta: 'Degradado', desc: 'Transición entre dos colores oficiales.', aparte: true },
 ];
+// Valores de enlaces creados con la v2.
+const TIPOS_ANTIGUOS = { libre: 'matices', continua: 'degradado' };
 const INTENSIDAD = { suave: 0.07, media: 0.14, amplia: 0.24 };
 const REGLAS = {
   oro: { etiqueta: 'Ángulo de oro', giro: (i) => i * 137.508 },
@@ -65,7 +67,7 @@ export function montar(raiz, ctx) {
   const p = ctx.parametros || new URLSearchParams();
   const s = {
     marca: MARCAS[p.get('m')] ? p.get('m') : 'ust',
-    tipo: TIPOS.some((t) => t.valor === p.get('t')) ? p.get('t') : 'estricta',
+    tipo: (() => { const t = TIPOS_ANTIGUOS[p.get('t')] || p.get('t'); return TIPOS.some((x) => x.valor === t) ? t : 'estricta'; })(),
     n: 5, extra: p.get('x') === '1', intensidad: 'media', regla: 'oro',
     a: 0, b: 1, variante: 'ab',
     cols: [], historial: [], comp: 'bauhaus', giro: 0,
@@ -91,11 +93,11 @@ export function montar(raiz, ctx) {
   function generar() {
     s.n = Math.min(Math.max(s.n, MIN), maximo());
     let cols;
-    if (s.tipo === 'continua') cols = continua();
+    if (s.tipo === 'degradado') cols = degradado();
     else {
       cols = s.cols.filter((c) => c.fijo).slice(0, s.n);
       if (s.tipo === 'estricta') estricta(cols);
-      else if (s.tipo === 'libre') libre(cols);
+      else if (s.tipo === 'matices') matices(cols);
       else inspirada(cols);
     }
     s.cols = cols;
@@ -108,7 +110,7 @@ export function montar(raiz, ctx) {
     while (cols.length < s.n && resto.length) cols.push(oficial(resto.pop()));
   }
 
-  function libre(cols) {
+  function matices(cols) {
     const amp = INTENSIDAD[s.intensidad];
     for (let intento = 0; cols.length < s.n && intento < 600; intento++) {
       const base = azar(pool());
@@ -135,7 +137,7 @@ export function montar(raiz, ctx) {
     }
   }
 
-  function continua(sortear = false) {
+  function degradado(sortear = false) {
     const B = M().base;
     if (sortear && B.length > 1) {
       s.a = Math.floor(Math.random() * B.length);
@@ -178,17 +180,22 @@ export function montar(raiz, ctx) {
       accesible),
     panel));
 
+  function cambiarTipo(v) {
+    const venia = s.tipo;
+    s.tipo = v;
+    // Al entrar o salir de un degradado no quedan candados: se vuelve a partir con el ancla.
+    if (venia === 'degradado' || v === 'degradado') arrancar(); else generar();
+  }
+
   function pintarCabecera() {
     poner(cabecera,
       el('div', { class: 'pv-selectores' },
         segmentado(Object.values(MARCAS).map((m) => ({ valor: m.id, etiqueta: m.nombre })), s.marca,
           (v) => { s.marca = v; s.cols = []; s.a = 0; s.b = 1; arrancar(); }, { columnas: 5, etiqueta: 'Marca' }),
-        segmentado(TIPOS, s.tipo, (v) => {
-          const venia = s.tipo;
-          s.tipo = v;
-          // Al salir de una continua no quedan candados: se vuelve a partir con el ancla.
-          if (venia === 'continua' || v === 'continua') arrancar(); else generar();
-        }, { columnas: 4, etiqueta: 'Tipo de paleta' })),
+        el('div', { class: 'pv-tipos' },
+          segmentado(TIPOS.filter((t) => !t.aparte), s.tipo, cambiarTipo, { columnas: 3, etiqueta: 'Tipo de paleta' }),
+          el('span', { class: 'pv-tipos-sep', 'aria-hidden': 'true' }),
+          segmentado(TIPOS.filter((t) => t.aparte), s.tipo, cambiarTipo, { columnas: 1, etiqueta: 'Degradado' }))),
       el('p', { class: 'pv-desc' },
         TIPOS.find((t) => t.valor === s.tipo).desc,
         M().descripcion ? ` ${M().descripcion}.` : '',
@@ -209,13 +216,14 @@ export function montar(raiz, ctx) {
           type: 'button', class: 'pv-relleno', style: { background: c.hex, color: tintaSobre(c.hex) },
           'aria-label': `Copiar ${c.hex}`, title: 'Copiar HEX', onclick: () => copiar(c.hex, `${c.hex} copiado`),
         }, el('span', { class: 'mono pv-num' }, String(i + 1))),
-        s.tipo !== 'continua'
+        s.tipo !== 'degradado'
           ? el('button', {
               type: 'button', class: 'pv-candado', 'aria-pressed': String(!!c.fijo),
               title: c.fijo ? 'Fijo: no cambia al generar' : 'Fijar este color',
               onclick: () => { c.fijo = !c.fijo; pintarFranja(); },
-            }, c.fijo ? icono('candado', 14) : el('span', { class: 'pv-abierto' }))
+            }, icono(c.fijo ? 'candado' : 'candadoAbierto', 14))
           : null,
+        editor(c),
         el('div', { class: 'pv-info' },
           el('b', { class: 'mono' }, c.hex.toUpperCase()),
           el('span', { class: 'mono pv-rgb' }, rgbTexto(c.hex)),
@@ -223,11 +231,34 @@ export function montar(raiz, ctx) {
           el('span', { class: 'pv-cts' }, insigniaContraste(c.hex, '#ffffff', 'Blanco'), insigniaContraste(c.hex, '#111111', 'Negro'))))));
   }
 
+  /** Botón de lápiz que abre el selector de color clásico. El color editado queda fijo. */
+  function editor(c) {
+    const entrada = el('input', { type: 'color', value: c.hex.toLowerCase(), class: 'pv-selector', tabindex: '-1', 'aria-hidden': 'true' });
+    const aplicar = (fin) => {
+      const hex = normalizarHex(entrada.value);
+      if (!hex) return;
+      c.hex = hex.toUpperCase();
+      c.origen = 'editado';
+      c.detalle = 'Editado a mano';
+      c.fijo = s.tipo !== 'degradado';
+      if (fin) { s.historial = [s.cols.map((x) => ({ ...x })), ...s.historial].slice(0, HISTORIAL); pintar(); }
+      else { pintarFranja(); pintarMuestra(); }
+    };
+    entrada.addEventListener('input', () => aplicar(false));
+    entrada.addEventListener('change', () => aplicar(true));
+    return el('span', { class: 'pv-editar-caja' },
+      el('button', {
+        type: 'button', class: 'pv-editar', title: 'Editar este color', 'aria-label': `Editar ${c.hex}`,
+        onclick: () => (entrada.showPicker ? entrada.showPicker() : entrada.click()),
+      }, icono('lapiz', 14)),
+      entrada);
+  }
+
   function pintarControles() {
     const max = maximo();
     const lleno = s.tipo === 'estricta' && s.n >= pool().length;
     poner(controles,
-      el('button', { type: 'button', class: 'btn btn-primario pv-generar', onclick: () => (s.tipo === 'continua' ? generarContinua(true) : generar()) },
+      el('button', { type: 'button', class: 'btn btn-primario pv-generar', onclick: () => (s.tipo === 'degradado' ? generarDegradado(true) : generar()) },
         icono('estrella', 16), 'Generar'),
       el('span', { class: 'grupo-ayuda' }, 'o barra espaciadora'),
       el('span', { class: 'pv-espacio' }),
@@ -238,8 +269,8 @@ export function montar(raiz, ctx) {
         !s.extra && M().extra.length ? ` Activa “Incluir ${M().extra.length ? conf.marcas.find((m) => m.id === s.marca).extra : ''}” para sumar más.` : '') : null);
   }
 
-  function generarContinua(sortear) {
-    s.cols = continua(sortear);
+  function generarDegradado(sortear) {
+    s.cols = degradado(sortear);
     s.historial = [s.cols.map((c) => ({ ...c })), ...s.historial].slice(0, HISTORIAL);
     pintar();
   }
@@ -321,7 +352,7 @@ export function montar(raiz, ctx) {
     for (const tipo of ['protanopia', 'deuteranopia']) {
       const sim = s.cols.map((c) => simularDaltonismo(c.hex, tipo));
       for (let i = 0; i < sim.length; i++) for (let j = i + 1; j < sim.length; j++) {
-        if (s.tipo === 'continua' && j === i + 1) continue; // en una transición los vecinos se parecen a propósito
+        if (s.tipo === 'degradado' && j === i + 1) continue; // en una transición los vecinos se parecen a propósito
         if (distancia(sim[i], sim[j]) < 0.05 && distancia(s.cols[i].hex, s.cols[j].hex) >= 0.05) problemas.push([i + 1, j + 1, tipo]);
       }
     }
@@ -337,12 +368,12 @@ export function montar(raiz, ctx) {
     const conf_m = conf.marcas.find((m) => m.id === s.marca);
     const B = M().base;
     const opciones = [];
-    if (s.tipo !== 'continua' && M().extra.length) {
+    if (s.tipo !== 'degradado' && M().extra.length) {
       opciones.push(el('label', { class: 'pv-interruptor' },
         el('input', { type: 'checkbox', checked: s.extra, onchange: (e) => { s.extra = e.target.checked; generar(); } }),
         `Incluir ${conf_m.extra} (${M().extra.length})`));
     }
-    if (s.tipo === 'libre') {
+    if (s.tipo === 'matices') {
       opciones.push(grupo('Variación', segmentado(
         Object.keys(INTENSIDAD).map((k) => ({ valor: k, etiqueta: k[0].toUpperCase() + k.slice(1) })), s.intensidad,
         (v) => { s.intensidad = v; generar(); }, { columnas: 3, etiqueta: 'Variación' })));
@@ -355,22 +386,22 @@ export function montar(raiz, ctx) {
           ? 'Gira el círculo de tonos en pasos de 137,5°: los tonos nunca se repiten y quedan bien repartidos, ideal para gráficos con muchas categorías.'
           : 'Los tonos nuevos se ubican según la armonía elegida, a partir de un color oficial.')));
     }
-    if (s.tipo === 'continua') {
+    if (s.tipo === 'degradado') {
       const selector = (valor, alCambiar, etiqueta) => {
         const sel = el('select', { class: 'campo', 'aria-label': etiqueta },
           B.map((c, i) => el('option', { value: i, selected: i === valor }, `${c.nombre}${c.pantone ? ` (${c.pantone})` : ''}`)));
         sel.addEventListener('change', () => alCambiar(Number(sel.value)));
         return sel;
       };
-      opciones.push(grupo('Color A', selector(s.a, (v) => { s.a = v; generarContinua(false); }, 'Color A')));
+      opciones.push(grupo('Color A', selector(s.a, (v) => { s.a = v; generarDegradado(false); }, 'Color A')));
       if (s.variante === 'ab' || s.variante === 'divergente') {
-        opciones.push(grupo('Color B', selector(s.b, (v) => { s.b = v; generarContinua(false); }, 'Color B')));
+        opciones.push(grupo('Color B', selector(s.b, (v) => { s.b = v; generarDegradado(false); }, 'Color B')));
       }
-      opciones.push(grupo('Variante', segmentado(VARIANTES, s.variante, (v) => { s.variante = v; generarContinua(false); }, { columnas: 1, etiqueta: 'Variante' })));
+      opciones.push(grupo('Variante', segmentado(VARIANTES, s.variante, (v) => { s.variante = v; generarDegradado(false); }, { columnas: 1, etiqueta: 'Variante' })));
       opciones.push(el('p', { class: 'grupo-ayuda' }, 'Generar sortea un nuevo par de colores.'));
     }
-    if (s.tipo !== 'continua') {
-      opciones.push(el('p', { class: 'grupo-ayuda' }, 'Candado: el color queda fijo al generar. El verde corporativo parte fijo como ancla y se puede soltar.'));
+    if (s.tipo !== 'degradado') {
+      opciones.push(el('p', { class: 'grupo-ayuda' }, 'Candado: el color queda fijo al generar. El verde corporativo parte fijo como ancla y se puede soltar. El lápiz abre un selector para editar el color a mano; el color editado queda fijo.'));
     }
     poner(panel,
       grupo(`Opciones · ${TIPOS.find((t) => t.valor === s.tipo).etiqueta}`, ...opciones),
@@ -435,7 +466,7 @@ export function montar(raiz, ctx) {
 
   // ------------------------------------------------ arranque
   function arrancar() {
-    if (s.tipo === 'continua') { generarContinua(false); return; }
+    if (s.tipo === 'degradado') { generarDegradado(false); return; }
     const ancla = M().base.find((c) => c.hex === ANCLA);
     s.cols = ancla ? [{ ...oficial(ancla), fijo: true }] : [];
     generar();
@@ -446,7 +477,7 @@ export function montar(raiz, ctx) {
     if (/^(INPUT|SELECT|TEXTAREA|BUTTON|A)$/.test(e.target.tagName) || e.target.isContentEditable) return;
     if (!raiz.isConnected) return;
     e.preventDefault();
-    s.tipo === 'continua' ? generarContinua(true) : generar();
+    s.tipo === 'degradado' ? generarDegradado(true) : generar();
   };
   document.addEventListener('keydown', alPulsar);
 

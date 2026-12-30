@@ -1,0 +1,63 @@
+/* Estilos propios de Recursos Experiencia Tomasina: galería | panel de descarga */
+.et { display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: calc(100vh - var(--barra) - 1px); }
+.et-centro { padding: 24px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.et-cabecera { display: flex; flex-direction: column; gap: 8px; }
+.et-ayuda { color: var(--suave); font-size: .88rem; }
+
+.et-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.et-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.et-chip {
+  height: 32px; padding: 0 12px; border-radius: 999px; cursor: pointer; font: inherit; font-size: .84rem;
+  border: 1px solid var(--linea); background: var(--superficie); color: var(--tinta);
+}
+.et-chip:hover { background: var(--superficie-2); }
+.et-chip.activo { background: var(--acento); color: var(--acento-tinta); border-color: var(--acento); }
+.et-filtros .seg { min-width: 220px; }
+.et-buscar { margin-left: auto; width: 220px; }
+
+.et-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.et-tarjeta {
+  display: flex; flex-direction: column; gap: 6px; padding: 8px; cursor: pointer; text-align: left; font: inherit; color: var(--tinta);
+  border: 1px solid var(--linea); border-radius: var(--radio-g); background: var(--superficie);
+}
+.et-tarjeta:hover { border-color: var(--suave); }
+.et-tarjeta.activo { border-color: var(--acento); box-shadow: 0 0 0 2px var(--acento); }
+.et-mini { aspect-ratio: 1; border-radius: 8px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 10px; overflow: hidden; }
+.et-mini img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.et-nombre { font-size: .82rem; line-height: 1.25; }
+
+.et-panel {
+  border-left: 1px solid var(--linea); background: var(--superficie);
+  padding: 20px; display: flex; flex-direction: column; gap: 16px;
+  position: sticky; top: var(--barra); align-self: start; max-height: calc(100vh - var(--barra)); overflow-y: auto;
+}
+.et-titulo { display: flex; flex-direction: column; line-height: 1.25; }
+.et-titulo b { font-size: 1.05rem; font-weight: 600; }
+.et-titulo small { color: var(--suave); font-size: .8rem; }
+.et-vista {
+  min-height: 284px; border: 1px solid var(--linea); border-radius: var(--radio-g); background: var(--superficie-2);
+  display: flex; align-items: center; justify-content: center; padding: 12px;
+}
+.et-vista svg { display: block; flex: none; box-shadow: var(--sombra); }
+.et-vista.cuadros svg {
+  background-color: #fff;
+  background-image: linear-gradient(45deg, #e4e4e4 25%, transparent 25%), linear-gradient(-45deg, #e4e4e4 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #e4e4e4 75%), linear-gradient(-45deg, transparent 75%, #e4e4e4 75%);
+  background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+.et-medidas { font-size: .78rem; color: var(--suave); overflow-wrap: anywhere; margin-top: -8px; }
+.et-panel .grupo .seg + .seg { margin-top: 6px; }
+.et-acciones { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.et-acciones .btn { height: 44px; }
+.et-regla { font-size: .78rem; color: var(--suave); }
+
+@media (max-width: 1000px) {
+  .et { grid-template-columns: 1fr; }
+  .et-panel { position: static; max-height: none; border-left: 0; border-top: 1px solid var(--linea); order: -1; }
+  .et-vista { min-height: 180px; }
+}
+@media (max-width: 600px) {
+  .et-centro { padding: 16px; }
+  .et-buscar { width: 100%; margin-left: 0; }
+  .et-rejilla { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+}

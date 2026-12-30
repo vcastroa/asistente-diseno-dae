@@ -17,6 +17,7 @@ nucleo/
 marca/
   marca.json               Colores institucionales (brandbook 2020) y configuración de logos
   logos/                   Un archivo base por logo (SVG vectorial; PBSM en PNG) + calados oficiales
+  et/                      Recursos gráficos de Experiencia Tomasina (SVG) + recursos.json, su índice
 herramientas/
   registro.js              Lista de herramientas y categorías  ← se edita al agregar una
   <categoría>/<id>/        Una carpeta por herramienta, con su manifiesto.js
@@ -74,10 +75,16 @@ Los logos viven en `logos.lista`. Cada uno tiene **un archivo base** por orienta
     "horizontal": { "base": "marca/logos/ust-horizontal.svg", "calado": "marca/logos/ust-horizontal-calado.svg", "modulo": 0.30 } } }
 ```
 
-- `grupo`: `institucionales`, `dae` o `pbsm` (los grupos se definen en `logos.grupos`).
+- `grupo`: `institucionales`, `dae`, `pbsm` o `et` (los grupos se definen en `logos.grupos`).
 - `tipo`: `vector` (SVG; permite blanco, negro, PDF vectorial y SVG) o `imagen` (PNG; solo lo que indiquen `versiones` y `fondos`).
 - `calado`: opcional. Si existe, la versión blanca usa ese archivo. Los institucionales lo necesitan porque el brandbook exige un isotipo calado propio. Si no existe, el blanco se obtiene recoloreando la base, como en el DAE.
 - `modulo`: área autónoma como fracción de la altura del logo (altura aproximada de la S del logotipo).
 - Las combinaciones permitidas de versión y fondo están en `logos.permitidos`, y el tamaño del PDF en `logos.pdf`.
 
-Los SVG se obtuvieron de los PDF vectoriales oficiales (*Logos base*): no fueron redibujados.
+- Un logo puede traer reglas propias: `versiones`, `permitidos` (versión → fondos) y `calados` (fondo → colores que se reemplazan en la versión a color). Experiencia Tomasina las usa para seguir su manual: sobre los verdes principales, la palabra del mismo verde se cala en blanco.
+
+Los SVG se obtuvieron de los PDF vectoriales oficiales (*Logos base*): no fueron redibujados. El logotipo de Experiencia Tomasina sale del Manual Gráfico ET 2026, con los HEX oficiales de `marca.json`.
+
+### Recursos de Experiencia Tomasina (`marca/et/`)
+
+Hitos (con y sin fondo, con y sin nombre), pines, elementos de apoyo y personajes, extraídos como vectores de los archivos originales `.ai` y del manual ET. No están redibujados ni recoloreados. `recursos.json` lista cada recurso con su `grupo` (`hitos`, `pines`, `elementos`, `personajes`), su `categoria` y sus archivos. Para sumar uno, se agrega su SVG a la carpeta del grupo y una entrada en `recursos.json`.

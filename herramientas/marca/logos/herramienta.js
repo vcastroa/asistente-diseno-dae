@@ -1,21 +1,28 @@
-// Generador de logos (v0.03)
+// Generador de logos (v0.05)
 // Cada logo tiene UN archivo base; la herramienta deriva las versiones (color, blanco, negro)
 // y los fondos (sin fondo, blanco, negro, verde ST), bloquea las combinaciones prohibidas por el
 // brandbook, agrega el área autónoma del manual y exporta en PNG, JPG, PDF o SVG.
 // Excepción del brandbook: la versión blanca de los logos institucionales usa el isotipo calado oficial.
+// Un logo puede traer sus propias reglas en marca.json: versiones, permitidos (versión → fondos) y
+// calados (fondo → colores que se reemplazan en la versión a color), como Experiencia Tomasina.
 import { el, icono, descargar, segmentado, grupo, toast } from '../../../nucleo/ui.js';
 
 const VERSIONES = [
   { valor: 'color', etiqueta: 'Color' },
   { valor: 'blanco', etiqueta: 'Blanco' },
   { valor: 'negro', etiqueta: 'Negro' },
+  { valor: 'verde', etiqueta: '1 color' },
 ];
+const VERSIONES_BASE = ['color', 'blanco', 'negro'];
 const FONDOS = [
   { valor: 'sin', etiqueta: 'Sin fondo' },
   { valor: 'blanco', etiqueta: 'Blanco' },
   { valor: 'negro', etiqueta: 'Negro' },
   { valor: 'verde', etiqueta: 'Verde ST' },
+  { valor: 'beige', etiqueta: 'Beige ET' },
+  { valor: 'verde2', etiqueta: 'Verde 361 C' },
 ];
+const FONDOS_BASE = ['sin', 'blanco', 'negro', 'verde'];
 const FORMATOS = [
   { valor: 'png', etiqueta: 'PNG' },
   { valor: 'jpg', etiqueta: 'JPG' },
@@ -32,6 +39,15 @@ const MOTIVOS = {
   'blanco|blanco': 'Blanco sobre blanco no se ve',
   'negro|negro': 'Negro sobre negro no se ve',
   'negro|verde': 'Prohibido por el brandbook: sobre fondos de color va la versión blanca',
+};
+
+const MOTIVOS_PROPIOS = {
+  'color|negro': 'Sobre fondos oscuros va la versión blanca',
+  'verde|verde': 'Verde sobre verde no se ve: usa la versión a color (se cala) o la blanca',
+  'verde|verde2': 'Sobre los verdes principales va la versión a color calada o la blanca',
+  'verde|negro': 'Sobre fondos oscuros va la versión blanca',
+  'blanco|blanco': 'Blanco sobre blanco no se ve',
+  'blanco|beige': 'Sobre beige el manual conserva los colores originales',
 };
 
 export function montar(raiz, ctx) {
@@ -53,14 +69,21 @@ export function montar(raiz, ctx) {
   const archivo = () => logo().orientaciones[s.ori];
   const esVector = () => logo().tipo !== 'imagen';
 
-  const versionesOk = () => logo().versiones || VERSIONES.map((v) => v.valor);
-  const fondosOk = () => (logo().fondos || FONDOS.map((f) => f.valor)).filter((f) => (PERMITIDOS[s.ver] || []).includes(f));
+  const versionesOk = () => logo().versiones || VERSIONES_BASE;
+  const permitidos = () => logo().permitidos || PERMITIDOS;
+  const fondosOk = () => (logo().fondos || (logo().permitidos ? FONDOS.map((f) => f.valor) : FONDOS_BASE)).filter((f) => (permitidos()[s.ver] || []).includes(f));
   const formatosOk = () => FORMATOS.map((f) => f.valor).filter((f) => !(f === 'jpg' && s.fondo === 'sin') && !(f === 'svg' && !esVector()));
 
-  const motivoVersion = (v) => (versionesOk().includes(v) ? null : `${logo().sigla || logo().nombre} solo existe a color`);
+  const motivoVersion = (v) => {
+    if (versionesOk().includes(v)) return null;
+    if (versionesOk().length === 1) return `${logo().sigla || logo().nombre} solo existe a color`;
+    return `${logo().sigla || logo().nombre} no tiene esta versión en su manual`;
+  };
   const motivoFondo = (f) => {
     if (fondosOk().includes(f)) return null;
     if (logo().fondos && !logo().fondos.includes(f)) return `${logo().sigla || logo().nombre} solo se usa sin fondo o sobre blanco`;
+    if (logo().permitidos) return MOTIVOS_PROPIOS[`${s.ver}|${f}`] || 'No permitido por el manual de este logo';
+    if (!FONDOS_BASE.includes(f)) return 'Fondo propio de Experiencia Tomasina';
     return MOTIVOS[`${s.ver}|${f}`] || 'No disponible';
   };
   const motivoFormato = (f) => {
@@ -125,6 +148,17 @@ export function montar(raiz, ctx) {
     });
   }
 
+  /** Reemplaza colores puntuales (HEX → HEX), por ejemplo para calar una palabra en blanco. */
+  function cambiarColores(svg, mapa) {
+    const m = Object.fromEntries(Object.entries(mapa).map(([a, b]) => [a.toLowerCase(), b]));
+    svg.querySelectorAll('[fill], [stroke]').forEach((n) => {
+      for (const atr of ['fill', 'stroke']) {
+        const v = (n.getAttribute(atr) || '').toLowerCase();
+        if (m[v]) n.setAttribute(atr, m[v]);
+      }
+    });
+  }
+
   /**
    * Arma el SVG final: fondo + logo en la versión pedida + área autónoma como margen.
    * Devuelve el texto del SVG y sus medidas (en unidades del archivo del logo).
@@ -140,7 +174,11 @@ export function montar(raiz, ctx) {
       const svg = doc.documentElement;
       [, , vw, vh] = svg.getAttribute('viewBox').split(/[\s,]+/).map(Number);
       if (s.ver !== 'color') recolorear(svg, COLOR[s.ver]);
-      else normalizarColores(svg);
+      else {
+        normalizarColores(svg);
+        const calado = l.calados?.[s.fondo];
+        if (calado) cambiarColores(svg, calado);
+      }
       aplicar = (pad) => {
         svg.setAttribute('x', pad.toFixed(3));
         svg.setAttribute('y', pad.toFixed(3));
@@ -216,6 +254,15 @@ export function montar(raiz, ctx) {
       el('li', {}, el('b', {}, nombres.join(' y ') + ': '), m)));
   }
 
+  // La opción "1 color" y los fondos de ET solo aparecen en los logos que los usan.
+  const versionesVisibles = () => {
+    const propias = logo().versiones;
+    // Un logo con versiones fuera de las comunes (como ET) muestra solo las suyas.
+    if (propias && propias.some((v) => !VERSIONES_BASE.includes(v))) return VERSIONES.filter((v) => propias.includes(v.valor));
+    return VERSIONES.filter((v) => VERSIONES_BASE.includes(v.valor));
+  };
+  const fondosVisibles = () => FONDOS.filter((f) => FONDOS_BASE.includes(f.valor) || Object.values(permitidos()).some((l) => l.includes(f.valor)));
+
   function pintarPanel() {
     const oris = orientaciones();
     panel.replaceChildren(...[
@@ -224,11 +271,11 @@ export function montar(raiz, ctx) {
             (v) => { s.ori = v; pintar(); }, { columnas: oris.length, etiqueta: 'Orientación' }))
         : null,
       grupo('Versión',
-        segmentado(VERSIONES, s.ver, (v) => { s.ver = v; pintar(); }, { columnas: 3, etiqueta: 'Versión', deshabilitado: motivoVersion }),
-        noDisponibles(VERSIONES, motivoVersion)),
+        segmentado(versionesVisibles(), s.ver, (v) => { s.ver = v; pintar(); }, { columnas: 3, etiqueta: 'Versión', deshabilitado: motivoVersion }),
+        noDisponibles(versionesVisibles(), motivoVersion)),
       grupo('Fondo',
-        segmentado(FONDOS, s.fondo, (v) => { s.fondo = v; pintar(); }, { columnas: 2, etiqueta: 'Fondo', deshabilitado: motivoFondo }),
-        noDisponibles(FONDOS, motivoFondo)),
+        segmentado(fondosVisibles(), s.fondo, (v) => { s.fondo = v; pintar(); }, { columnas: fondosVisibles().length > 4 ? 3 : 2, etiqueta: 'Fondo', deshabilitado: motivoFondo }),
+        noDisponibles(fondosVisibles(), motivoFondo)),
       grupo('Formato',
         segmentado(FORMATOS, s.fmt, (v) => { s.fmt = v; pintar(); }, { columnas: 4, etiqueta: 'Formato', deshabilitado: motivoFormato }),
         noDisponibles(FORMATOS, motivoFormato)),
@@ -249,6 +296,7 @@ export function montar(raiz, ctx) {
     const textos = [];
     if (s.ver === 'blanco' && archivo()?.calado) textos.push('La versión blanca usa el isotipo calado oficial del brandbook.');
     if (l.grupo === 'institucionales' && s.ori === 'horizontal') textos.push('La horizontal es una versión especial: úsala solo cuando la vertical no funcione por espacio o producción.');
+    if (l.calados?.[s.fondo] && s.ver === 'color') textos.push('Sobre este verde, la palabra del mismo color se cala en blanco, como indica el manual.');
     if (l.nota) textos.push(l.nota);
     textos.push('Incluye el área autónoma definida por el manual alrededor del logo.');
     notas.replaceChildren(...textos.map((t) => el('p', {}, t)));
