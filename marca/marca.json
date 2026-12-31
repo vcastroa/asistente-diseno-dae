@@ -1305,7 +1305,7 @@
             "modulo": 0.1
           }
         },
-        "nota": "Solo existe en PNG y a color. Para versiones en blanco o negro, o un PDF vectorial, hay que pedir el archivo vectorial a quien lo diseñó.",
+        "nota": "Solo existe en PNG a color. Para otras versiones, pide el archivo vectorial a quien lo diseñó.",
         "pdf": {
           "altoMm": 100
         }
@@ -1358,8 +1358,7 @@
             "base": "marca/logos/et-horizontal.svg",
             "modulo": 0.4
           }
-        },
-        "nota": "Logotipización del Manual Gráfico Experiencia Tomasina 2026. Sobre los verdes principales, la palabra del mismo verde se cala en blanco (p. 12). La versión de 1 color usa el verde institucional (p. 11)."
+        }
       }
     ]
   },
@@ -1375,7 +1374,7 @@
           "cft",
           "ip-cft"
         ],
-        "descripcion": "Paraguas: todos los colores de UST, IP y CFT",
+        "descripcion": "Incluye los colores de UST, IP y CFT",
         "extra": "áreas y facultades"
       },
       {

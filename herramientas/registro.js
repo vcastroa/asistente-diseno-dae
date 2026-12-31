@@ -6,9 +6,9 @@
 // ============================================================================
 
 export const SITIO = {
-  nombre: 'dae.bot',
-  version: '0.06', // subir en cada actualización y anotar el cambio en CHANGELOG.md
-  titulo: 'Herramientas de diseño DAE',
+  nombre: 'Asistente de diseño DAE',
+  version: '1.01', // subir en cada actualización y anotar el cambio en CHANGELOG.md
+  titulo: 'Asistente de diseño DAE',
   bajada: 'Logos, paletas y gráficas de Santo Tomás y la Experiencia Tomasina',
   equipo: 'DAE Nacional · Santo Tomás',
   contacto: '', // correo de la persona a cargo del sitio, por ejemplo: 'nombre@santotomas.cl'

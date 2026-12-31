@@ -1,4 +1,4 @@
-# dae.bot · Herramientas DAE
+# Asistente de diseño DAE
 
 Vitrina web de herramientas de diseño de la DAE Nacional (Santo Tomás): logos, paletas y gráficas de Santo Tomás y Experiencia Tomasina.
 Es un sitio estático: no necesita servidor, base de datos ni instalación. **Todo se procesa en el navegador de quien lo usa**, así que ningún archivo sale de su computador.
@@ -7,6 +7,8 @@ Es un sitio estático: no necesita servidor, base de datos ni instalación. **To
 
 ```
 index.html                 Carcasa: menú, buscador, inicio
+logo.svg                   Logo del sitio (tema claro)
+logo-oscuro.svg            Logo con halo claro: tema oscuro e ícono de la pestaña
 estilos/base.css           Estilos compartidos (colores, botones, diseño de herramienta)
 nucleo/
   app.js                   Enrutador, menú, búsqueda, carga de herramientas

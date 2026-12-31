@@ -13,9 +13,9 @@ import {
 import { el, icono, copiar, descargar, segmentado, pasoNumerico, grupo, slug, toast } from '../../../nucleo/ui.js';
 
 const TIPOS = [
-  { valor: 'estricta', etiqueta: 'Estricta', desc: 'Solo colores oficiales del manual, sin modificar.' },
-  { valor: 'matices', etiqueta: 'Con matices', desc: 'Colores del manual con variaciones de luz y saturación. El tono se mantiene.' },
-  { valor: 'inspirada', etiqueta: 'Inspirada', desc: 'Suma tonos nuevos con reglas de armonía, con la luz y saturación promedio de la marca.' },
+  { valor: 'estricta', etiqueta: 'Estricta', desc: 'Solo colores del manual.' },
+  { valor: 'matices', etiqueta: 'Con matices', desc: 'Colores del manual con más o menos luz y saturación.' },
+  { valor: 'inspirada', etiqueta: 'Inspirada', desc: 'Suma tonos nuevos que armonizan con la marca.' },
   { valor: 'degradado', etiqueta: 'Degradado', desc: 'Transición entre dos colores oficiales.', aparte: true },
 ];
 // Valores de enlaces creados con la v2.
@@ -343,7 +343,7 @@ const MAX_COMP = 7; // colores que caben en la composición
           (v) => { s.comp = v; pintarMuestra(); }, { columnas: 2, etiqueta: 'Composición' }),
         el('button', { type: 'button', class: 'btn btn-chico', onclick: () => { s.giro = (s.giro + 1) % cuenta; pintarMuestra(); } }, 'Rotar colores')),
       svg,
-      el('p', { class: 'grupo-ayuda' }, `Proporción ${props.join(' · ')}: dominante, secundario, ${cuenta === 3 ? 'y acento' : cuenta === 4 ? 'de apoyo y acento' : 'de apoyo y acentos'}.${s.cols.length > MAX_COMP ? ` Se muestran ${MAX_COMP} de los ${s.cols.length} colores.` : ''}`),
+      el('p', { class: 'grupo-ayuda' }, `Proporción ${props.join(' · ')}.${s.cols.length > MAX_COMP ? ` Se muestran ${MAX_COMP} de ${s.cols.length} colores.` : ''}`),
       leyenda);
   }
 
@@ -353,7 +353,7 @@ const MAX_COMP = 7; // colores que caben en la composición
       el('div', { class: 'pv-barras' }, s.cols.map((c, i) => el('div', { class: 'pv-barra' },
         el('i', { style: { height: valores[i] + '%', background: c.hex } }),
         el('span', { class: 'mono' }, String(i + 1))))),
-      el('p', { class: 'grupo-ayuda' }, 'Todos los colores de la paleta como series de un gráfico.'));
+      el('p', { class: 'grupo-ayuda' }, 'La paleta como series de un gráfico.'));
   }
 
   function pintarMuestra() {
@@ -398,8 +398,8 @@ const MAX_COMP = 7; // colores que caben en la composición
         Object.entries(REGLAS).map(([k, r]) => ({ valor: k, etiqueta: r.etiqueta })), s.regla,
         (v) => { s.regla = v; generar(); }, { columnas: 2, etiqueta: 'Regla de armonía' }),
         el('p', { class: 'grupo-ayuda' }, s.regla === 'oro'
-          ? 'Gira el círculo de tonos en pasos de 137,5°: los tonos nunca se repiten y quedan bien repartidos, ideal para gráficos con muchas categorías.'
-          : 'Los tonos nuevos se ubican según la armonía elegida, a partir de un color oficial.')));
+          ? 'Tonos separados por 137,5°. Sirve para gráficos con muchas categorías.'
+          : 'Tonos nuevos según la armonía elegida, desde un color oficial.')));
     }
     if (s.tipo === 'degradado') {
       const selector = (valor, alCambiar, etiqueta) => {
@@ -413,10 +413,10 @@ const MAX_COMP = 7; // colores que caben en la composición
         opciones.push(grupo('Color B', selector(s.b, (v) => { s.b = v; generarDegradado(false); }, 'Color B')));
       }
       opciones.push(grupo('Variante', segmentado(VARIANTES, s.variante, (v) => { s.variante = v; generarDegradado(false); }, { columnas: 1, etiqueta: 'Variante' })));
-      opciones.push(el('p', { class: 'grupo-ayuda' }, 'Generar sortea un nuevo par de colores.'));
+      opciones.push(el('p', { class: 'grupo-ayuda' }, 'Generar sortea otro par de colores.'));
     }
     if (s.tipo !== 'degradado') {
-      opciones.push(el('p', { class: 'grupo-ayuda' }, 'Candado: el color queda fijo al generar. El verde corporativo parte fijo como ancla y se puede soltar. El lápiz abre un selector para editar el color a mano; el color editado queda fijo.'));
+      opciones.push(el('p', { class: 'grupo-ayuda' }, 'El candado fija un color al generar. El verde corporativo parte fijo. El lápiz edita el color.'));
     }
     poner(panel,
       grupo(`Opciones · ${TIPOS.find((t) => t.valor === s.tipo).etiqueta}`, ...opciones),
@@ -428,7 +428,7 @@ const MAX_COMP = 7; // colores que caben en la composición
           el('button', { type: 'button', class: 'btn btn-chico', onclick: () => descargar(`${nombre()}.json`, json(), 'application/json') }, icono('descargar', 14), 'JSON'),
           el('button', { type: 'button', class: 'btn btn-chico', onclick: descargarPng }, icono('descargar', 14), 'PNG'),
           el('button', { type: 'button', class: 'btn btn-chico btn-primario', onclick: () => copiar(enlace(), 'Enlace copiado') }, icono('externo', 14), 'Enlace')),
-        el('p', { class: 'grupo-ayuda' }, 'RGB sirve para PowerPoint: Más colores → Personalizado. El enlace abre esta misma paleta.')),
+        el('p', { class: 'grupo-ayuda' }, 'En PowerPoint usa RGB: Más colores → Personalizado.')),
       el('p', { class: 'pv-fuente' }, marca.fuente || ''));
   }
 

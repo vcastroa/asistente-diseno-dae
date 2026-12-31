@@ -6,10 +6,10 @@
 import { el, icono, descargar, segmentado, grupo, toast, normalizar } from '../../../nucleo/ui.js';
 
 const GRUPOS = [
-  { valor: 'hitos', etiqueta: 'Hitos', ayuda: 'Las 12 ilustraciones de los hitos de la ruta, con fondo o sin fondo.' },
-  { valor: 'pines', etiqueta: 'Pines', ayuda: 'Los 14 pines de la colección del lanyard.' },
-  { valor: 'elementos', etiqueta: 'Elementos', ayuda: 'Nubes, destellos, aviones de papel, plantas, flechas y otros recursos de apoyo. Úsalos con equilibrio, sin saturar la pieza.' },
-  { valor: 'personajes', etiqueta: 'Personajes', ayuda: 'Estudiantes de la ruta tomasina y del panel ET.' },
+  { valor: 'hitos', etiqueta: 'Hitos', ayuda: 'Las 12 ilustraciones de la ruta.' },
+  { valor: 'pines', etiqueta: 'Pines', ayuda: 'Los 14 pines del lanyard.' },
+  { valor: 'elementos', etiqueta: 'Elementos', ayuda: 'Nubes, destellos, aviones, plantas, flechas y más. Úsalos con moderación.' },
+  { valor: 'personajes', etiqueta: 'Personajes', ayuda: 'Estudiantes de la ruta y del panel ET.' },
 ];
 const FONDOS = [
   { valor: 'sin', etiqueta: 'Transparente', color: null },
@@ -109,7 +109,7 @@ export function montar(raiz, ctx) {
     cont.innerHTML = c.texto;
     document.body.append(cont);
     try { await doc.svg(cont.firstElementChild, { x: 0, y: 0, width: w, height: h }); } finally { cont.remove(); }
-    doc.setProperties({ title: nombreArchivo().replace(/\.pdf$/, ''), creator: 'dae.bot' });
+    doc.setProperties({ title: nombreArchivo().replace(/\.pdf$/, ''), creator: 'Asistente de diseño DAE' });
     return doc.output('blob');
   }
 
@@ -162,10 +162,10 @@ export function montar(raiz, ctx) {
       // Se pasa la promesa directo para que Safari mantenga el permiso del clic.
       const blob = componer().then((c) => rasterizar(c, 'image/png'));
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-      toast('Imagen copiada: pégala en PowerPoint con Ctrl+V');
+      toast('Imagen copiada. Pégala con Ctrl+V');
     } catch (err) {
       console.error(err);
-      toast('Este navegador no permite copiar imágenes: usa Descargar');
+      toast('Este navegador no copia imágenes. Usa Descargar');
     } finally {
       b.disabled = false;
     }
@@ -241,15 +241,15 @@ export function montar(raiz, ctx) {
       grupo('Fondo del archivo', segmentado(FONDOS, s.fondo, (v) => { s.fondo = v; if (v === 'sin' && s.fmt === 'jpg') s.fmt = 'png'; pintarPanel(); },
         { columnas: 3, etiqueta: 'Fondo del archivo' })),
       grupo('Formato', segmentado(FORMATOS, s.fmt, (v) => { s.fmt = v; pintarPanel(); },
-        { columnas: 4, etiqueta: 'Formato', deshabilitado: (f) => (f === 'jpg' && s.fondo === 'sin' ? 'JPG no admite transparencia: elige un fondo' : null) })),
+        { columnas: 4, etiqueta: 'Formato', deshabilitado: (f) => (f === 'jpg' && s.fondo === 'sin' ? 'JPG no admite transparencia' : null) })),
       s.fmt === 'png' || s.fmt === 'jpg'
         ? grupo('Tamaño (lado mayor)', segmentado(TAMANOS.map((t) => ({ valor: t, etiqueta: `${t} px` })), s.tam,
             (v) => { s.tam = v; pintarPanel(); }, { columnas: 3, etiqueta: 'Tamaño' }))
-        : el('p', { class: 'grupo-ayuda' }, s.fmt === 'pdf' ? `PDF vectorial de ${PDF_MM} mm en su lado mayor.` : 'SVG vectorial: para imprenta y diseñadores.'),
+        : el('p', { class: 'grupo-ayuda' }, s.fmt === 'pdf' ? `PDF vectorial, ${PDF_MM} mm en el lado mayor.` : 'SVG vectorial, para imprenta.'),
       el('div', { class: 'et-acciones' },
         el('button', { type: 'button', class: 'btn btn-primario', onclick: descargarActual }, icono('descargar', 16), `Descargar ${s.fmt.toUpperCase()}`),
-        el('button', { type: 'button', class: 'btn', onclick: copiarImagen, title: 'Copia un PNG para pegar en PowerPoint, Word o Canva' }, icono('copiar', 16), 'Copiar imagen')),
-      el('p', { class: 'et-regla' }, 'Manual ET: las ilustraciones no se intervienen ni se modifican. Se escalan sin deformar y se usan en su color original.'),
+        el('button', { type: 'button', class: 'btn', onclick: copiarImagen, title: 'Copia un PNG para pegar en PowerPoint o Canva' }, icono('copiar', 16), 'Copiar imagen')),
+      el('p', { class: 'et-regla' }, 'Manual ET: no modificar las ilustraciones ni sus colores.'),
     ].filter(Boolean));
 
     const mio = ++turno;

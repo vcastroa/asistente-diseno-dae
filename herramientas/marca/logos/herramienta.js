@@ -34,20 +34,20 @@ const ORIENTACIONES = { vertical: 'Vertical', horizontal: 'Horizontal' };
 
 // Por qué una combinación versión × fondo no se permite.
 const MOTIVOS = {
-  'color|negro': 'Prohibido por el brandbook: sobre fondos oscuros va la versión blanca',
-  'color|verde': 'El logo a color no se ve sobre verde: usa la versión blanca',
-  'blanco|blanco': 'Blanco sobre blanco no se ve',
-  'negro|negro': 'Negro sobre negro no se ve',
-  'negro|verde': 'Prohibido por el brandbook: sobre fondos de color va la versión blanca',
+  'color|negro': 'Brandbook: sobre fondo oscuro va la versión blanca',
+  'color|verde': 'El logo a color no se ve sobre verde',
+  'blanco|blanco': 'No se ve',
+  'negro|negro': 'No se ve',
+  'negro|verde': 'Brandbook: sobre fondo de color va la versión blanca',
 };
 
 const MOTIVOS_PROPIOS = {
-  'color|negro': 'Sobre fondos oscuros va la versión blanca',
-  'verde|verde': 'Verde sobre verde no se ve: usa la versión a color (se cala) o la blanca',
-  'verde|verde2': 'Sobre los verdes principales va la versión a color calada o la blanca',
-  'verde|negro': 'Sobre fondos oscuros va la versión blanca',
-  'blanco|blanco': 'Blanco sobre blanco no se ve',
-  'blanco|beige': 'Sobre beige el manual conserva los colores originales',
+  'color|negro': 'Sobre fondo oscuro va la versión blanca',
+  'verde|verde': 'No se ve. Usa la versión a color o blanca',
+  'verde|verde2': 'Sobre verde va la versión a color o blanca',
+  'verde|negro': 'Sobre fondo oscuro va la versión blanca',
+  'blanco|blanco': 'No se ve',
+  'blanco|beige': 'Sobre beige va la versión a color',
 };
 
 export function montar(raiz, ctx) {
@@ -82,7 +82,7 @@ export function montar(raiz, ctx) {
   const motivoFondo = (f) => {
     if (fondosOk().includes(f)) return null;
     if (logo().fondos && !logo().fondos.includes(f)) return `${logo().sigla || logo().nombre} solo se usa sin fondo o sobre blanco`;
-    if (logo().permitidos) return MOTIVOS_PROPIOS[`${s.ver}|${f}`] || 'No permitido por el manual de este logo';
+    if (logo().permitidos) return MOTIVOS_PROPIOS[`${s.ver}|${f}`] || 'No permitido por el manual';
     if (!FONDOS_BASE.includes(f)) return 'Fondo propio de Experiencia Tomasina';
     return MOTIVOS[`${s.ver}|${f}`] || 'No disponible';
   };
@@ -283,8 +283,8 @@ export function montar(raiz, ctx) {
         ? grupo('Ancho del logo', segmentado(ANCHOS.map((a) => ({ valor: a, etiqueta: `${a} px` })), s.ancho,
             (v) => { s.ancho = v; pintarVista(); }, { columnas: 3, etiqueta: 'Ancho del logo' }))
         : el('p', { class: 'grupo-ayuda' }, s.fmt === 'pdf'
-            ? (esVector() ? 'PDF vectorial a tamaño estándar para presentaciones.' : 'PDF con la imagen del logo (no es vectorial).')
-            : 'SVG vectorial: para imprenta y diseñadores.'),
+            ? (esVector() ? 'PDF vectorial, a tamaño de presentación.' : 'PDF con imagen, no vectorial.')
+            : 'SVG vectorial, para imprenta.'),
       el('button', { type: 'button', class: 'btn btn-primario lg-descargar', onclick: descargarActual }, icono('descargar', 16), `Descargar ${s.fmt.toUpperCase()}`),
     ].filter(Boolean));
   }
@@ -294,11 +294,11 @@ export function montar(raiz, ctx) {
     const mio = ++turno;
     const l = logo();
     const textos = [];
-    if (s.ver === 'blanco' && archivo()?.calado) textos.push('La versión blanca usa el isotipo calado oficial del brandbook.');
-    if (l.grupo === 'institucionales' && s.ori === 'horizontal') textos.push('La horizontal es una versión especial: úsala solo cuando la vertical no funcione por espacio o producción.');
-    if (l.calados?.[s.fondo] && s.ver === 'color') textos.push('Sobre este verde, la palabra del mismo color se cala en blanco, como indica el manual.');
+    if (s.ver === 'blanco' && archivo()?.calado) textos.push('Usa el isotipo calado oficial.');
+    if (l.grupo === 'institucionales' && s.ori === 'horizontal') textos.push('Usa la horizontal solo si la vertical no cabe.');
+    if (l.calados?.[s.fondo] && s.ver === 'color') textos.push('La palabra del mismo verde se cala en blanco (manual ET, p. 12).');
     if (l.nota) textos.push(l.nota);
-    textos.push('Incluye el área autónoma definida por el manual alrededor del logo.');
+    textos.push('Incluye el área autónoma del manual.');
     notas.replaceChildren(...textos.map((t) => el('p', {}, t)));
 
     lienzo.className = 'lg-lienzo' + (s.fondo === 'sin' ? ' cuadros' : '');
@@ -379,7 +379,7 @@ export function montar(raiz, ctx) {
       if (FONDO[s.fondo]) { doc.setFillColor(FONDO[s.fondo]); doc.rect(0, 0, m.w, m.h, 'F'); }
       doc.addImage(c.dataUrl, 'PNG', c.pad * m.escala, c.pad * m.escala, c.vw * m.escala, c.vh * m.escala, undefined, 'SLOW');
     }
-    doc.setProperties({ title: nombreArchivo().replace(/\.pdf$/, ''), creator: 'dae.bot' });
+    doc.setProperties({ title: nombreArchivo().replace(/\.pdf$/, ''), creator: 'Asistente de diseño DAE' });
     return doc.output('blob');
   }
 

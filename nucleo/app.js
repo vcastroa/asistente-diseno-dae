@@ -1,4 +1,4 @@
-// Carcasa de dae.bot: carga el registro, arma menú e inicio, enruta y monta herramientas.
+// Carcasa del Asistente de diseño DAE: carga el registro, arma menú e inicio, enruta y monta herramientas.
 import { SITIO, CATEGORIAS, HERRAMIENTAS, DESTACADAS } from '../herramientas/registro.js';
 import { cargarMarca } from './marca.js';
 import { el, $, icono, pintarIconos, normalizar, toast } from './ui.js';
@@ -297,7 +297,7 @@ function tarjetaPortada(h) {
 }
 
 function mostrarInicio() {
-  document.title = `${SITIO.nombre} · ${SITIO.titulo}`;
+  document.title = SITIO.nombre;
   ponerTitulo(el('h1', {}, 'Inicio'));
 
   const lista = DESTACADAS.map((id) => estado.herramientas.find((h) => h.id === id)).filter(Boolean);
@@ -315,19 +315,10 @@ function mostrarAcerca() {
   document.title = `Acerca de · ${SITIO.nombre}`;
   ponerTitulo(el('h1', {}, 'Acerca de'));
   $('#vista').append(el('div', { class: 'texto' },
-    el('h2', {}, `Qué es ${SITIO.nombre}`),
-    el('p', {}, 'Una colección de herramientas de diseño del equipo: logos, paletas y gráficas según los manuales de Santo Tomás y Experiencia Tomasina. Cada herramienta funciona por separado y se puede reemplazar sin afectar a las demás.'),
-    el('h3', {}, 'Privacidad'),
-    el('ul', {},
-      el('li', {}, 'Todo se procesa en tu navegador. Los archivos que subes no se envían a ningún servidor.'),
-      el('li', {}, 'No hay cuentas, registros ni seguimiento.'),
-      el('li', {}, 'La página es accesible con el enlace: no publiques en ella datos personales.')),
-    el('h3', {}, 'Mantención'),
-    el('ul', {},
-      el('li', {}, 'Los colores institucionales y los logos viven en marca/marca.json y marca/logos/.'),
-      el('li', {}, 'Cada herramienta es una carpeta dentro de herramientas/, con su manifiesto.js.'),
-      el('li', {}, 'La guía para agregar herramientas está en docs/AGREGAR-HERRAMIENTA.md del repositorio.')),
-    el('p', {}, SITIO.equipo + (SITIO.contacto ? ' · ' + SITIO.contacto : '')),
+    el('h2', {}, `Acerca del ${SITIO.nombre}`),
+    el('p', {}, 'Estas herramientas nacen del convencimiento que no es solo importante el contenido del mensaje, sino cómo se presenta. Para facilitar el diseño de presentaciones, documentos y afiches de forma autónoma, se entrega la capacidad de generar paletas, logos y elementos gráficos ajustados a los manuales de marca institucional.'),
+    el('p', {}, 'El asistente procesa todo en tu navegador, no almacena ningún archivo, no registra ningún dato, mantiene tu privacidad por diseño.'),
+    el('p', { class: 'acerca-pie' }, 'DAE Nacional - Santo Tomás - Vicente Castro - diciembre 2026' + (SITIO.contacto ? ' · ' + SITIO.contacto : '')),
     el('p', { class: 'mono', style: { fontSize: '.8rem' } }, `Versión ${SITIO.version || '—'} · ${estado.herramientas.length} herramientas cargadas`)));
 }
 

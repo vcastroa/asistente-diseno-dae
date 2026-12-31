@@ -2,6 +2,18 @@
 
 Cada actualización del sitio sube el número de versión (`SITIO.version` en `herramientas/registro.js`) y se anota aquí, de la más nueva a la más antigua. Se ve en el pie del menú lateral y en *Acerca de*.
 
+## v1.01 · 31 dic 2026 · lanzamiento oficial
+
+- Logo definitivo: pincel grueso con mango café, virola gris y cerdas amarillas, con el contorno negro de las ilustraciones de Experiencia Tomasina (`logo.svg`).
+- En el tema oscuro, el logo del menú lleva un halo claro para mantener el contraste (`logo-oscuro.svg`). El ícono de la pestaña usa esa versión, porque se ve bien sobre fondos claros y oscuros.
+
+## v0.07 · 31 dic 2026
+
+**Nuevo nombre: Asistente de diseño DAE**
+- dae.bot pasa a llamarse Asistente de diseño DAE, en el menú, el título de la pestaña, el inicio y los PDF generados.
+- Primer logo propio: una brocha con un trazo verde y un destello.
+- Página Acerca de con texto nuevo.
+
 ## v0.06 · 31 dic 2026
 
 **Sitio solo de diseño**
@@ -9,6 +21,9 @@ Cada actualización del sitio sube el número de versión (`SITIO.version` en `h
 - Inicio nuevo: una tarjeta por herramienta con su imagen representativa (manifiesto → `portada` y `resumen`).
 - Se quita del inicio la zona para soltar archivos y el botón Sorpréndeme.
 - Se retira la calculadora de días compensatorios TVV.
+
+**Textos**
+- Textos de ayuda, avisos y descripciones más cortos en las tres herramientas.
 
 **Recursos Experiencia Tomasina**
 - Contornos negros completos en Orientación profesional, flor lila, nube sonriente, hojas, estudiante en la escalera y estudiante con lápiz.

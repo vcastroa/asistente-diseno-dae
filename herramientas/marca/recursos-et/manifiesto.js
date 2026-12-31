@@ -1,7 +1,7 @@
 export default {
   id: 'recursos-et',
   nombre: 'Recursos Experiencia Tomasina',
-  descripcion: 'Hitos con y sin fondo, pines, elementos decorativos (nubes, destellos, aviones, plantas, flechas) y personajes de Experiencia Tomasina, para afiches y presentaciones. PNG, JPG, PDF o SVG, o copiar para pegar en PPT.',
+  descripcion: 'Hitos, pines, elementos y personajes de Experiencia Tomasina en PNG, JPG, PDF o SVG.',
   resumen: 'Hitos, pines, elementos y personajes de Experiencia Tomasina para afiches y presentaciones.',
   portada: '../../../marca/et/pines/semana-cero-programa-ivu.svg', // imagen de la tarjeta del inicio, relativa a esta carpeta
   categoria: 'marca',
