@@ -2,6 +2,20 @@
 
 Cada actualización del sitio sube el número de versión (`SITIO.version` en `herramientas/registro.js`) y se anota aquí, de la más nueva a la más antigua. Se ve en el pie del menú lateral y en *Acerca de*.
 
+## v0.06 · 31 dic 2026
+
+**Sitio solo de diseño**
+- dae.bot queda dedicado a logos, paletas y gráficas. Se eliminan las categorías Reportes, Presupuesto y Calculadoras; el menú ya no muestra títulos de categoría.
+- Inicio nuevo: una tarjeta por herramienta con su imagen representativa (manifiesto → `portada` y `resumen`).
+- Se quita del inicio la zona para soltar archivos y el botón Sorpréndeme.
+- Se retira la calculadora de días compensatorios TVV.
+
+**Recursos Experiencia Tomasina**
+- Contornos negros completos en Orientación profesional, flor lila, nube sonriente, hojas, estudiante en la escalera y estudiante con lápiz.
+
+**Generador de paletas**
+- La vista previa Bauhaus y mosaico admite hasta 7 colores, con proporciones 50-20-15-10-5, 45-20-13-10-7-5 y 40-20-12-10-8-6-4 para 5, 6 y 7 colores.
+
 ## v0.05 · 30 dic 2026
 
 **Recursos Experiencia Tomasina (herramienta nueva)**

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <!-- Portada del inicio: composición Bauhaus con colores institucionales -->
+  <rect width="240" height="160" fill="#284639"/>
+  <rect x="120" width="120" height="80" fill="#0DB14B"/>
+  <circle cx="60" cy="80" r="46" fill="#B7BF10"/>
+  <path d="M120 160 A80 80 0 0 1 200 80 L200 160 Z" fill="#00A5C8"/>
+  <rect x="200" y="80" width="40" height="80" fill="#440099"/>
+  <path d="M120 0 L180 80 L120 80 Z" fill="#D9D7CC"/>
+</svg>

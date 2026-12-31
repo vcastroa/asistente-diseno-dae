@@ -95,7 +95,7 @@ function construirNav() {
     if (!lista.length) continue;
     nav.append(
       el('div', { class: 'nav-grupo' },
-        el('div', { class: 'nav-titulo ' + claseCat(cat.id) }, el('span', { class: 'marca-cat' }), cat.nombre),
+        CATEGORIAS.length > 1 ? el('div', { class: 'nav-titulo ' + claseCat(cat.id) }, el('span', { class: 'marca-cat' }), cat.nombre) : null,
         lista.map((h) =>
           el('a', { href: '#/h/' + h.id, class: 'nav-item ' + claseCat(h.categoria), 'data-ruta': h.id, 'data-busqueda': textoBusqueda(h) },
             icono(iconoDe(h), 16), el('span', {}, h.nombre))))
@@ -283,88 +283,31 @@ function tarjeta(h) {
     el('p', {}, h.descripcion || ''));
 }
 
+/** Tarjeta grande del inicio: imagen representativa (manifiesto → portada), nombre y bajada. */
+function tarjetaPortada(h) {
+  return el('a', { class: 'portada ' + claseCat(h.categoria), href: '#/h/' + h.id, 'data-busqueda': textoBusqueda(h) },
+    el('span', { class: 'portada-img' },
+      h.portada
+        ? el('img', { src: new URL(h.portada, h.base).href, alt: '', loading: 'lazy' })
+        : icono(iconoDe(h), 48)),
+    el('span', { class: 'portada-texto' },
+      el('h3', {}, h.nombre),
+      el('p', {}, h.resumen || h.descripcion || ''),
+      el('span', { class: 'portada-ir' }, 'Abrir →')));
+}
+
 function mostrarInicio() {
   document.title = `${SITIO.nombre} · ${SITIO.titulo}`;
   ponerTitulo(el('h1', {}, 'Inicio'));
 
-  const destacadas = DESTACADAS.map((id) => estado.herramientas.find((h) => h.id === id)).filter(Boolean);
+  const lista = DESTACADAS.map((id) => estado.herramientas.find((h) => h.id === id)).filter(Boolean);
+  const resto = estado.herramientas.filter((h) => !lista.includes(h));
 
-  const raiz = el('div', { class: 'inicio' },
+  $('#vista').append(el('div', { class: 'inicio' },
     el('section', { class: 'hero' },
       el('h2', { class: 'hero-titulo' }, SITIO.titulo),
-      el('p', { class: 'hero-lead' }, SITIO.bajada),
-      zonaDeCarga(),
-      el('p', { class: 'hero-nota' }, icono('candado', 14), 'Todo se procesa en tu navegador: ningún archivo sale de tu computador.')),
-    destacadas.length
-      ? el('section', { class: 'seccion destacadas' },
-          el('div', { class: 'seccion-cab' }, el('h2', {}, 'Destacadas')),
-          el('div', { class: 'tarjetas' }, destacadas.map(tarjeta)))
-      : null,
-    CATEGORIAS.map((cat) => {
-      const lista = estado.herramientas.filter((h) => h.categoria === cat.id);
-      return el('section', { class: 'seccion', 'data-categoria': cat.id },
-        el('div', { class: 'seccion-cab ' + claseCat(cat.id) }, el('span', { class: 'marca-cat' }), el('h2', {}, cat.nombre), el('p', {}, cat.descripcion)),
-        lista.length
-          ? el('div', { class: 'tarjetas' }, lista.map(tarjeta))
-          : el('div', { class: 'tarjeta-vacia' }, 'Próximamente.'));
-    })
-  );
-  $('#vista').append(raiz);
-}
-
-function zonaDeCarga() {
-  const entrada = el('input', {
-    id: 'zona-buscar', type: 'search', autocomplete: 'off',
-    placeholder: 'Busca una herramienta o suelta un archivo aquí',
-    'aria-label': 'Buscar herramientas',
-  });
-  const archivo = el('input', { type: 'file', hidden: true });
-  const mensaje = el('div', { class: 'zona-msg', hidden: true });
-  const zona = el('div', { class: 'zona' },
-    el('label', { class: 'zona-entrada' }, icono('buscar', 20), entrada),
-    el('div', { class: 'zona-pie' },
-      el('button', { type: 'button', onclick: () => archivo.click() }, icono('subir', 16), 'Elegir archivo'),
-      el('button', { type: 'button', onclick: () => irAlAzar() }, icono('estrella', 16), 'Sorpréndeme')),
-    mensaje, archivo);
-
-  entrada.addEventListener('input', () => { $('#buscar').value = entrada.value; filtrar(entrada.value); });
-  entrada.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') { const a = primerResultado(); if (a) { location.hash = a.getAttribute('href'); limpiarBusqueda(); } }
-  });
-  archivo.addEventListener('change', () => archivo.files[0] && recibirArchivo(archivo.files[0], mensaje));
-
-  ['dragenter', 'dragover'].forEach((ev) => zona.addEventListener(ev, (e) => { e.preventDefault(); zona.classList.add('arrastrando'); }));
-  ['dragleave', 'drop'].forEach((ev) => zona.addEventListener(ev, (e) => { e.preventDefault(); zona.classList.remove('arrastrando'); }));
-  zona.addEventListener('drop', (e) => { const f = e.dataTransfer?.files?.[0]; if (f) recibirArchivo(f, mensaje); });
-  return zona;
-}
-
-function irAlAzar() {
-  const lista = estado.herramientas;
-  if (lista.length) location.hash = '#/h/' + lista[Math.floor(Math.random() * lista.length)].id;
-}
-
-/** Busca qué herramientas aceptan la extensión del archivo y lo entrega a la elegida. */
-function recibirArchivo(f, mensaje) {
-  const ext = '.' + (f.name.split('.').pop() || '').toLowerCase();
-  const candidatas = estado.herramientas.filter((h) => (h.acepta || []).map((x) => x.toLowerCase()).includes(ext));
-  mensaje.hidden = false;
-  if (candidatas.length === 1) {
-    estado.archivo = f;
-    location.hash = '#/h/' + candidatas[0].id;
-    return;
-  }
-  if (!candidatas.length) {
-    mensaje.replaceChildren(el('span', {}, `Todavía ninguna herramienta recibe archivos ${ext}.`));
-    return;
-  }
-  mensaje.replaceChildren(
-    el('span', {}, `Varias herramientas pueden usar "${f.name}". ¿Cuál quieres abrir?`),
-    el('div', { class: 'fila', style: { flexWrap: 'wrap' } },
-      candidatas.map((h) => el('button', {
-        type: 'button', class: 'btn btn-chico',
-        onclick: () => { estado.archivo = f; location.hash = '#/h/' + h.id; },
-      }, h.nombre))));
+      el('p', { class: 'hero-lead' }, SITIO.bajada)),
+    el('section', { class: 'portadas' }, [...lista, ...resto].map(tarjetaPortada))));
 }
 
 // ---------------------------------------------------------------- vista: acerca
@@ -373,7 +316,7 @@ function mostrarAcerca() {
   ponerTitulo(el('h1', {}, 'Acerca de'));
   $('#vista').append(el('div', { class: 'texto' },
     el('h2', {}, `Qué es ${SITIO.nombre}`),
-    el('p', {}, 'Una colección de herramientas pequeñas para automatizar reportes, planillas, cálculos y piezas de marca del equipo. Cada herramienta funciona por separado y se puede reemplazar sin afectar a las demás.'),
+    el('p', {}, 'Una colección de herramientas de diseño del equipo: logos, paletas y gráficas según los manuales de Santo Tomás y Experiencia Tomasina. Cada herramienta funciona por separado y se puede reemplazar sin afectar a las demás.'),
     el('h3', {}, 'Privacidad'),
     el('ul', {},
       el('li', {}, 'Todo se procesa en tu navegador. Los archivos que subes no se envían a ningún servidor.'),

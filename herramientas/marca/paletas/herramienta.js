@@ -42,7 +42,8 @@ export function montar(raiz, ctx) {
   const marca = ctx.marca;
   const conf = marca.paletas || { marcas: [] };
   const ANCLA = normalizarHex(conf.ancla) || '#284639';
-  const PROP = conf.proporciones || { 4: [60, 20, 15, 5], 3: [60, 30, 10] };
+  const PROP = conf.proporciones || { 3: [60, 30, 10], 4: [60, 20, 15, 5], 5: [50, 20, 15, 10, 5], 6: [45, 20, 13, 10, 7, 5], 7: [40, 20, 12, 10, 8, 6, 4] };
+const MAX_COMP = 7; // colores que caben en la composición
 
   // ------------------------------------------------ colores por marca
   const unicos = (lista) => {
@@ -286,26 +287,40 @@ export function montar(raiz, ctx) {
   }
 
   // ------------------------------------------------ vista previa
-  /** Composición con 3 o 4 colores en proporción armónica (60-20-15-5 o 60-30-10). */
+  /** Composición con 3 a 7 colores en proporción armónica (60-30-10, 60-20-15-5, …). */
   function composicion() {
-    const cuenta = Math.min(s.cols.length >= 4 ? 4 : 3, s.cols.length);
+    const cuenta = Math.min(s.cols.length, MAX_COMP);
     if (cuenta < 3) return null;
     // Orden por rol: el color más neutro domina (60 %) y el más vivo queda de acento (5 %).
     // "Rotar colores" desplaza esa asignación.
     const elegidos = [...s.cols].sort((x, y) => hexAOklch(x.hex).c - hexAOklch(y.hex).c);
     const base = [elegidos[0], ...elegidos.slice(1, -1).slice(-(cuenta - 2)), elegidos[elegidos.length - 1]];
     const orden = base.map((_, i) => base[(i + s.giro) % base.length]);
-    const props = PROP[cuenta] || (cuenta === 4 ? [60, 20, 15, 5] : [60, 30, 10]);
+    const props = PROP[cuenta];
     const L = 240, A = L * L;
     const c = orden.map((x) => x.hex);
     let formas;
     if (s.comp === 'bauhaus') {
-      const r1 = Math.sqrt((props[1] / 100) * A * 4 / Math.PI); // cuarto de círculo
-      const wr = cuenta === 4 ? 150 : 160, hr = (props[2] / 100) * A / wr; // rectángulo
+      // Cada forma ocupa aproximadamente su porcentaje del cuadro. Las más chicas van encima.
+      const area = (k) => (props[k] / 100) * A;
+      const r1 = Math.sqrt(area(1) * 4 / Math.PI); // cuarto de círculo, arriba a la derecha
+      const wr = cuenta >= 5 ? 130 : cuenta === 4 ? 150 : 160, hr = area(2) / wr; // franja, abajo a la izquierda
       formas = `<rect width="${L}" height="${L}" fill="${c[0]}"/>`
         + `<path d="M${L} 0 L${L - r1} 0 A${r1} ${r1} 0 0 0 ${L} ${r1} Z" fill="${c[1]}"/>`
         + `<rect x="0" y="${L - hr}" width="${wr}" height="${hr}" fill="${c[2]}"/>`;
-      if (cuenta === 4) formas += `<circle cx="68" cy="92" r="${Math.sqrt((props[3] / 100) * A / Math.PI)}" fill="${c[3]}"/>`;
+      if (cuenta >= 5) { // medio círculo apoyado abajo a la derecha
+        const r = Math.sqrt(area(4) * 2 / Math.PI), cx = L - r - 8;
+        formas += `<path d="M${cx - r} ${L} A${r} ${r} 0 0 1 ${cx + r} ${L} Z" fill="${c[4]}"/>`;
+      }
+      if (cuenta >= 6) { // triángulo arriba a la izquierda
+        const a = Math.sqrt(area(5) * 2);
+        formas += `<path d="M0 0 L${a} 0 L0 ${a} Z" fill="${c[5]}"/>`;
+      }
+      if (cuenta >= 4) formas += `<circle cx="${cuenta >= 6 ? 86 : 68}" cy="${cuenta >= 6 ? 104 : 92}" r="${Math.sqrt(area(3) / Math.PI)}" fill="${c[3]}"/>`;
+      if (cuenta >= 7) { // cuadrado chico, bajo el cuarto de círculo
+        const l = Math.sqrt(area(6));
+        formas += `<rect x="150" y="${r1 + 12}" width="${l}" height="${l}" fill="${c[6]}"/>`;
+      }
     } else {
       const g = 3, ancho0 = L * props[0] / 100;
       const resto = props.slice(1), sum = resto.reduce((a, b) => a + b, 0);
@@ -326,9 +341,9 @@ export function montar(raiz, ctx) {
       el('div', { class: 'pv-tarjeta-cab' },
         segmentado([{ valor: 'bauhaus', etiqueta: 'Bauhaus' }, { valor: 'mosaico', etiqueta: 'Mosaico' }], s.comp,
           (v) => { s.comp = v; pintarMuestra(); }, { columnas: 2, etiqueta: 'Composición' }),
-        el('button', { type: 'button', class: 'btn btn-chico', onclick: () => { s.giro = (s.giro + 1) % 4; pintarMuestra(); } }, 'Rotar colores')),
+        el('button', { type: 'button', class: 'btn btn-chico', onclick: () => { s.giro = (s.giro + 1) % cuenta; pintarMuestra(); } }, 'Rotar colores')),
       svg,
-      el('p', { class: 'grupo-ayuda' }, `Proporción ${props.join(' · ')}: dominante, secundario, de apoyo${cuenta === 4 ? ' y acento' : ''}.`),
+      el('p', { class: 'grupo-ayuda' }, `Proporción ${props.join(' · ')}: dominante, secundario, ${cuenta === 3 ? 'y acento' : cuenta === 4 ? 'de apoyo y acento' : 'de apoyo y acentos'}.${s.cols.length > MAX_COMP ? ` Se muestran ${MAX_COMP} de los ${s.cols.length} colores.` : ''}`),
       leyenda);
   }
 

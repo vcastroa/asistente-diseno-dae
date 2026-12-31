@@ -4,18 +4,20 @@
 
 Es la forma más rápida. Sirve para cualquier herramienta que funcione como un solo archivo `.html`.
 
-1. Crea la carpeta `herramientas/<categoría>/<id>/`, por ejemplo `herramientas/calculadoras/viaticos/`.
+1. Crea la carpeta `herramientas/marca/<id>/`, por ejemplo `herramientas/marca/afiches/`.
 2. Copia ahí el HTML con el nombre `index.html`.
 3. Crea `manifiesto.js` en la misma carpeta:
 
 ```js
 export default {
-  id: 'viaticos',                 // único, en minúsculas, sin espacios; se usa en la URL
-  nombre: 'Calculadora de viáticos',
+  id: 'afiches',                  // único, en minúsculas, sin espacios; se usa en la URL
+  nombre: 'Plantillas de afiches',
   descripcion: 'Una línea que explique para qué sirve.',
-  categoria: 'calculadoras',      // reportes | presupuesto | marca | calculadoras
-  icono: 'calculadora',           // ver lista de íconos en nucleo/ui.js
-  etiquetas: ['viaje', 'gastos'], // palabras extra para el buscador
+  resumen: 'Texto corto para la tarjeta del inicio.',
+  portada: 'portada.svg',         // imagen de la tarjeta del inicio, relativa a esta carpeta
+  categoria: 'marca',             // hoy el sitio tiene una sola categoría (ver CATEGORIAS en registro.js)
+  icono: 'imagen',                // ver lista de íconos en nucleo/ui.js
+  etiquetas: ['afiche', 'plantilla'], // palabras extra para el buscador
   estado: 'prototipo',            // opcional: aparece como insignia
   tipo: 'html',
   archivo: 'index.html',
@@ -29,11 +31,11 @@ export default {
 ```js
 export const HERRAMIENTAS = [
   ...
-  'calculadoras/viaticos',
+  'marca/afiches',
 ];
 ```
 
-Con eso aparece en el menú, en el inicio y en el buscador.
+Con eso aparece en el menú, en el inicio y en el buscador. Para que salga como tarjeta en el inicio en un lugar fijo, agrega su `id` a `DESTACADAS`; si no, aparece al final.
 
 **Tema claro u oscuro:** la carcasa le pone `data-theme="light"` o `data-theme="dark"` al `<html>` de la herramienta embebida. Si el HTML define sus colores con `:root[data-theme="dark"]`, sigue el tema del sitio solo.
 

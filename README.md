@@ -1,6 +1,6 @@
 # dae.bot · Herramientas DAE
 
-Vitrina web de herramientas de la DAE Nacional (Santo Tomás): reportes desde Excel, presupuesto, marca y calculadoras.
+Vitrina web de herramientas de diseño de la DAE Nacional (Santo Tomás): logos, paletas y gráficas de Santo Tomás y Experiencia Tomasina.
 Es un sitio estático: no necesita servidor, base de datos ni instalación. **Todo se procesa en el navegador de quien lo usa**, así que ningún archivo sale de su computador.
 
 ## Cómo está armado
@@ -29,7 +29,7 @@ docs/
 
 Hay dos tipos de herramienta:
 
-- **`html`**: un archivo HTML autocontenido que se muestra embebido. Sirve para traer rápido una herramienta que ya existe (la calculadora de días compensatorios es así).
+- **`html`**: un archivo HTML autocontenido que se muestra embebido. Sirve para traer rápido una herramienta que ya existe.
 - **`modulo`**: un módulo JavaScript que usa el núcleo compartido (marca, controles, exportadores) y sigue el diseño estándar de la carcasa, con el área de trabajo a la izquierda y el panel de opciones a la derecha.
 
 ## Probar en local
@@ -61,6 +61,8 @@ El sitio lleva `noindex` para que no aparezca en buscadores, pero cualquiera con
 | Agregar una herramienta | `herramientas/<categoría>/<id>/` + una línea en `herramientas/registro.js` |
 | Destacar una herramienta en el inicio | `DESTACADAS` en `herramientas/registro.js` |
 | Cambiar el color de una categoría | `color` (1, 2 o 3) en `CATEGORIAS` de `herramientas/registro.js` |
+| Cambiar la imagen o el texto de una tarjeta del inicio | `portada` y `resumen` en el `manifiesto.js` de la herramienta |
+| Cambiar el orden de las tarjetas del inicio | `DESTACADAS` en `herramientas/registro.js` |
 
 Cómo publicar estos cambios: `docs/ACTUALIZAR-EN-GITHUB.md`.
 
